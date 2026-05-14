@@ -1,0 +1,57 @@
+---
+import CreativeLayer from "../creative/CreativeLayer.astro";
+import "../../styles/home/home-intro.css";
+
+const { content } = Astro.props;
+---
+<section id="empresa" class="brand-story creative-surface" aria-label="Empresa Bergerac">
+  <CreativeLayer section="corporativaHome" />
+
+  <div class="brand-story__container">
+    <header class="brand-story__header">
+      <p class="brand-story__eyebrow">{content.eyebrow}</p>
+      <h2 class="brand-story__title">{content.title}</h2>
+      <p class="brand-story__lead">{content.lead}</p>
+    </header>
+
+    <div class="brand-story__body">
+      <div class="brand-story__copy">
+        {content.paragraphs.map((paragraph: string) => (
+          <p>{paragraph}</p>
+        ))}
+      </div>
+
+      <aside class="brand-story__callout">
+        {content.callout.image && (
+          <img
+            class="brand-story__callout-bg"
+            src={content.callout.image}
+            alt={content.callout.imageAlt ?? ""}
+            loading="lazy"
+            decoding="async"
+            aria-hidden="true"
+          />
+        )}
+        <div class="brand-story__callout-inner">
+          <span class="brand-story__callout-kicker">Bergerac</span>
+          <h3>{content.callout.title}</h3>
+          <p>{content.callout.body}</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="brand-story__diagnostics">
+      {content.diagnostics.map((item: { title: string; body: string }, index: number) => {
+        const tones = ["purple", "magenta", "blue"];
+        const tone = tones[index % tones.length];
+        return (
+          <article class={`brand-story__diagnostic brand-story__diagnostic--${tone}`}>
+            <span class="brand-story__diagnostic-num">0{index + 1}</span>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

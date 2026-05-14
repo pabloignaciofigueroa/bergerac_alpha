@@ -1,0 +1,10 @@
+{
+  "primary": [
+    { "label": "Inicio",       "href": "/" },
+    { "label": "Arquitectura", "href": "/arquitectura" },
+    { "label": "Branding",     "href": "/branding" },
+    { "label": "Tecnología",   "href": "/tecnologia" },
+    { "label": "Contacto",     "href": "/contacto" }
+  ],
+  "cta": { "label": "Hablemos", "href": "/contacto" }
+}

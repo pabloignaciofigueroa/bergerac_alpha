@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "Branding — Bergerac",
+    "description": "Sistema de marca aplicado: logotipo, isotipo, paleta, tipografía y dirección de arte. Una identidad consistente en cada punto de contacto."
+  },
+  "hero": {
+    "eyebrow": "Branding · Sistema · Aplicaciones",
+    "title": "La marca funciona donde realmente importa.",
+    "subtitle": "Cada decisión visual se aplica en piezas reales: web, redes, papelería, propuestas. Probamos la identidad en el mundo, no en un tablero aislado."
+  },
+  "showcase": {
+    "eyebrow": "Aplicaciones",
+    "title": "Aplicamos la marca donde realmente importa.",
+    "blurb": "Una identidad visual debe funcionar en todos lados. Diseñamos aplicaciones reales para comprobar cómo vive tu marca.",
+    "groups": [
+      { "title": "Marca",         "image": "/assets/images/branding/02_bergerac_direccion_creativa_oficina.webp",   "imageAlt": "Dirección creativa de marca.",                "items": ["Logotipo", "Isotipo", "Paleta cromática", "Tipografías", "Sistema gráfico", "Dirección de arte"] },
+      { "title": "Digital",       "image": "/assets/images/branding/05_bergerac_objetos_marca_sistema_visual.webp", "imageAlt": "Objetos del sistema visual aplicado.",        "items": ["Sitios web", "Landing pages", "Interfaces móviles", "Botones", "Formularios", "Íconos"] },
+      { "title": "Comunicación",  "image": "/assets/images/branding/10_bergerac_aplicaciones_marca_collage.webp",   "imageAlt": "Collage de aplicaciones de marca.",           "items": ["Instagram", "Carruseles", "Historias", "Banners", "Firmas digitales", "Contenido visual"] },
+      { "title": "Comercial",     "image": "/assets/images/branding/08_bergerac_auditoria_marca_diagnostico.webp",  "imageAlt": "Mesa de auditoría visual de marca.",          "items": ["Tarjetas", "Papelería", "Carpetas", "Propuestas", "Presentaciones", "Documentos corporativos"] }
+    ],
+    "cards": [
+      { "tag": "Coherencia",     "title": "Todo en un mismo sistema.", "body": "Cada pieza se siente como parte integral de tu marca." },
+      { "tag": "Reconocimiento", "title": "Identidad inmediata.",      "body": "Tus clientes la recuerdan y perciben mayor profesionalismo." },
+      { "tag": "Crecimiento",    "title": "Lista para escalar.",       "body": "Identidad preparada para web, redes, ventas y campañas." }
+    ]
+  },
+  "imageBreak": {
+    "src": "/assets/images/branding/02_bergerac_direccion_creativa_oficina.webp",
+    "alt": "Espacio de dirección creativa con identidad Bergerac aplicada y ambiente de trabajo estratégico."
+  },
+  "cta": {
+    "eyebrow": "Próximo paso",
+    "title": "Llevamos tu marca a un sistema completo.",
+    "subtitle": "Si necesitas aplicar tu identidad en piezas reales, hablemos.",
+    "cta": { "label": "Iniciar conversación", "href": "/contacto" }
+  }
+}

@@ -1,0 +1,196 @@
+/*
+  src/styles/tecnologia/hero-tecnologia.css
+*/
+
+.hero-tecnologia {
+  position: relative;
+  min-height: 60vh;
+  padding: clamp(96px, 14vw, 192px) var(--container-pad) clamp(72px, 9vw, 128px);
+  background: linear-gradient(180deg, var(--color-white) 0%, #e6f4ff 100%);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-tecnologia__container {
+  position: relative;
+  z-index: 2;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  gap: clamp(20px, 3vw, 36px);
+}
+
+.hero-tecnologia__network {
+  position: absolute;
+  top: 48%;
+  right: clamp(8px, 3vw, 48px);
+  z-index: 0;
+  width: min(32vw, 460px);
+  aspect-ratio: 31 / 21;
+  transform: translateY(-46%);
+  pointer-events: none;
+  opacity: 0.78;
+}
+
+.hero-tecnologia__network-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hero-tecnologia__network-line {
+  stroke: rgba(0, 170, 255, 0.34);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 18 18;
+  animation: techLineFlow 6.8s linear infinite;
+  filter: drop-shadow(0 10px 22px rgba(0, 170, 255, 0.14));
+}
+
+.hero-tecnologia__network-line--two {
+  stroke: rgba(232, 25, 122, 0.3);
+  animation-duration: 8.4s;
+  animation-direction: reverse;
+}
+
+.hero-tecnologia__network-line--three {
+  stroke: rgba(245, 166, 35, 0.34);
+  animation-duration: 7.6s;
+}
+
+.hero-tecnologia__network-line--four {
+  stroke: rgba(123, 34, 212, 0.28);
+  animation-duration: 9.2s;
+  animation-direction: reverse;
+}
+
+.hero-tecnologia__node {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  padding: 10px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.64);
+  color: var(--color-black);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 14px 34px rgba(0, 73, 120, 0.1);
+  backdrop-filter: blur(12px);
+  animation: techNodeDrift 4.8s var(--ease-in-out-sine) infinite alternate;
+}
+
+.hero-tecnologia__node--web {
+  top: 20%;
+  left: 18%;
+  background: rgba(0, 170, 255, 0.84);
+  color: #06243c;
+}
+
+.hero-tecnologia__node--ui {
+  top: 44%;
+  left: 45%;
+  background: rgba(255, 255, 255, 0.74);
+  animation-delay: 0.35s;
+}
+
+.hero-tecnologia__node--motion {
+  top: 28%;
+  right: 4%;
+  background: rgba(232, 25, 122, 0.82);
+  color: var(--color-white);
+  animation-delay: 0.7s;
+}
+
+.hero-tecnologia__node--code {
+  left: 22%;
+  bottom: 18%;
+  background: rgba(123, 34, 212, 0.82);
+  color: var(--color-white);
+  animation-delay: 1.05s;
+}
+
+.hero-tecnologia__node--data {
+  right: 14%;
+  bottom: 14%;
+  background: rgba(245, 166, 35, 0.88);
+  color: var(--color-black);
+  animation-delay: 1.4s;
+}
+
+.hero-tecnologia__node--ai {
+  right: 28%;
+  top: 6%;
+  background: rgba(255, 255, 255, 0.76);
+  animation-delay: 1.75s;
+}
+
+.hero-tecnologia__eyebrow {
+  font-size: var(--text-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-blue);
+}
+
+.hero-tecnologia__title {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--color-black);
+  max-width: 18ch;
+}
+
+.hero-tecnologia__subtitle {
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.5;
+  color: rgba(45, 45, 45, 0.72);
+  max-width: 60ch;
+}
+
+@keyframes techLineFlow {
+  to { stroke-dashoffset: -180; }
+}
+
+@keyframes techNodeDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -10px, 0); }
+}
+
+@media (max-width: 900px) {
+  .hero-tecnologia__network {
+    right: -18vw;
+    width: 72vw;
+    opacity: 0.32;
+  }
+
+  .hero-tecnologia__node {
+    min-width: 62px;
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-tecnologia__network {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-tecnologia__network-line,
+  .hero-tecnologia__node {
+    animation: none;
+  }
+}

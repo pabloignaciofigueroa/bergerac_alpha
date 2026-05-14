@@ -1,0 +1,18 @@
+---
+import HeroContacto from "./HeroContacto.astro";
+import ImageBreak from "../shared/ImageBreak.astro";
+import ContactoForm from "./ContactoForm.astro";
+
+import "../../styles/contacto/contacto.css";
+
+const { data } = Astro.props;
+---
+<div class="contacto-page" data-component-file="src/components/contacto/ContactoPage.astro">
+  <HeroContacto content={data.hero} />
+  <ImageBreak   src={data.imageBreak.src} alt={data.imageBreak.alt} eager />
+  <ContactoForm content={data.form} />
+</div>
+
+<script>
+  import "../../scripts/contacto/contacto-form.js";
+</script>

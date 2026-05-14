@@ -1,0 +1,20 @@
+---
+import HeroTecnologia from "./HeroTecnologia.astro";
+import ImageBreak from "../shared/ImageBreak.astro";
+import TecnologiaIntro from "./TecnologiaIntro.astro";
+import TecnologiaCTA from "./TecnologiaCTA.astro";
+
+import "../../styles/tecnologia/tecnologia.css";
+
+const { data } = Astro.props;
+---
+<div class="tecnologia-page" data-component-file="src/components/tecnologia/TecnologiaPage.astro">
+  <HeroTecnologia  content={data.hero} />
+  <ImageBreak      src={data.imageBreak.src} alt={data.imageBreak.alt} eager />
+  <TecnologiaIntro content={data.intro} />
+  <TecnologiaCTA   content={data.cta} />
+</div>
+
+<script>
+  import "../../scripts/tecnologia/tecnologia-intro.js";
+</script>

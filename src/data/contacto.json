@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "title": "Contacto — Bergerac",
+    "description": "Conversemos sobre tu marca. Te respondemos en menos de 24 horas con una propuesta concreta."
+  },
+  "hero": {
+    "eyebrow": "Contacto",
+    "title": "Hablemos de tu marca.",
+    "subtitle": "Cuéntanos qué necesitas: refresh, rebranding, web, presencia digital o sistema gráfico completo. Respondemos en menos de 24 horas."
+  },
+  "imageBreak": {
+    "src": "/assets/images/contacto/04_bergerac_recepcion_confianza_contacto.webp",
+    "alt": "Recepción Bergerac con identidad aplicada en muro, mesón y señalética interior."
+  },
+  "form": {
+    "eyebrow": "Próxima etapa",
+    "title": "Construyamos una marca que se entienda, se recuerde y se mueva con el mundo actual.",
+    "subtitle": "Tu marca ya tiene una historia. Nuestro trabajo es ayudarla a comunicar mejor, verse mejor y llegar más lejos.",
+    "image": "/assets/images/contacto/03_bergerac_terraza_aspiracional_marca.webp",
+    "imageAlt": "Terraza corporativa premium con aplicación de marca en un ambiente aspiracional.",
+    "form": {
+      "fields": [
+        { "name": "name",    "label": "Nombre",  "type": "text",     "required": true },
+        { "name": "email",   "label": "Email",   "type": "email",    "required": true },
+        { "name": "company", "label": "Empresa", "type": "text",     "required": false },
+        { "name": "message", "label": "Mensaje", "type": "textarea", "required": true }
+      ],
+      "submit": "Hablemos de tu marca"
+    }
+  }
+}

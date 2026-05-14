@@ -1,0 +1,64 @@
+---
+import CreativeLayer from "../creative/CreativeLayer.astro";
+import "../../styles/branding/branding-showcase.css";
+
+const { content } = Astro.props;
+const colorMap = ["purple", "magenta", "amber", "blue"];
+
+type ShowcaseGroup = {
+  title: string;
+  image?: string;
+  imageAlt?: string;
+  items: string[];
+};
+
+type ShowcaseCard = {
+  tag: string;
+  title: string;
+  body: string;
+};
+---
+<section id="component-system" class="cs creative-surface" aria-label="Aplicaciones de marca">
+  <CreativeLayer section="arquitectura" />
+
+  <div class="cs__container">
+    <header class="cs__header">
+      <p class="cs__eyebrow">{content.eyebrow || "Sistema"}</p>
+      <h2 class="cs__title">{content.title}</h2>
+      <p class="cs__sub">{content.blurb}</p>
+    </header>
+
+    <div class="cs__board">
+      {content.groups.map((group: ShowcaseGroup, groupIndex: number) => (
+        <article class={`cs__group cs__group--accent-${colorMap[groupIndex % colorMap.length]}`} data-cs-group>
+          {group.image && (
+            <figure class="cs__group-figure">
+              <img src={group.image} alt={group.imageAlt ?? ""} loading="lazy" decoding="async" />
+            </figure>
+          )}
+          <h3 class="cs__group-title">{group.title}</h3>
+          <div class="cs__row">
+            {group.items.map((item: string, itemIndex: number) => (
+              <span class={`cs__chip cs__chip--${colorMap[groupIndex % colorMap.length]}-${(itemIndex % 4) + 1}`} data-cs-item>
+                {item}
+              </span>
+            ))}
+          </div>
+        </article>
+      ))}
+
+      <article class="cs__group cs__group--cards" data-cs-group>
+        <h3 class="cs__group-title">Resultado esperado</h3>
+        <div class="cs__cards">
+          {content.cards.map((card: ShowcaseCard, index: number) => (
+            <div class={`cs__sample-card cs__sample-card--${colorMap[index % colorMap.length]}`} data-cs-item>
+              <span class="cs__sample-card-tag">{card.tag}</span>
+              <h4>{card.title}</h4>
+              <p>{card.body}</p>
+            </div>
+          ))}
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

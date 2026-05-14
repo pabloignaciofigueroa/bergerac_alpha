@@ -1,0 +1,20 @@
+---
+import HeroBranding from "./HeroBranding.astro";
+import ImageBreak from "../shared/ImageBreak.astro";
+import BrandingShowcase from "./BrandingShowcase.astro";
+import BrandingCTA from "./BrandingCTA.astro";
+
+import "../../styles/branding/branding.css";
+
+const { data } = Astro.props;
+---
+<div class="branding-page" data-component-file="src/components/branding/BrandingPage.astro">
+  <HeroBranding     content={data.hero} />
+  <ImageBreak       src={data.imageBreak.src} alt={data.imageBreak.alt} eager />
+  <BrandingShowcase content={data.showcase} />
+  <BrandingCTA      content={data.cta} />
+</div>
+
+<script>
+  import "../../scripts/branding/branding-showcase.js";
+</script>

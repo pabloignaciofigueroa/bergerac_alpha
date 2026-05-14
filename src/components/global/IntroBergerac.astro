@@ -1,0 +1,15 @@
+---
+/*
+  src/components/global/IntroBergerac.astro
+  Overlay de carga — las 4 piezas vuelan desde fuera y ensamblan la B.
+  La animación vive en src/scripts/global/intro.js.
+*/
+import Isotipo from "./Isotipo.astro";
+import "../../styles/global/intro-bergerac.css";
+---
+<div id="intro-bergerac" class="intro-bergerac" aria-hidden="true">
+  <div class="intro-bergerac__center">
+    <Isotipo size={360} variant="color" animated={true} class="intro-bergerac__iso" />
+    <span class="intro-bergerac__label">bergerac</span>
+  </div>
+</div>

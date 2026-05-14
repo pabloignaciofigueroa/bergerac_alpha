@@ -1,0 +1,41 @@
+/*
+  src/styles/contacto/hero-contacto.css
+*/
+
+.hero-contacto {
+  position: relative;
+  padding: clamp(96px, 14vw, 192px) var(--container-pad) clamp(48px, 6vw, 96px);
+  background: var(--color-white);
+}
+
+.hero-contacto__container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  gap: clamp(16px, 2.5vw, 28px);
+}
+
+.hero-contacto__eyebrow {
+  font-size: var(--text-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-purple);
+}
+
+.hero-contacto__title {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--color-black);
+  max-width: 20ch;
+}
+
+.hero-contacto__subtitle {
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.5;
+  color: rgba(45, 45, 45, 0.72);
+  max-width: 60ch;
+}

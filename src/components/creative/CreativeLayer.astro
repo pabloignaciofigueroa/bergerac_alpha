@@ -1,0 +1,58 @@
+---
+import {
+  getCreativeBackground,
+  getCreativeBackgroundClass,
+  getCreativeBackgroundStyle,
+  getCreativeElements,
+  getCreativeElementClass,
+  getCreativeElementStyle,
+  styleObjectToString
+} from "../../creative/creative-engine.js";
+
+const { section } = Astro.props;
+const background = getCreativeBackground(section);
+const elements = getCreativeElements(section);
+const shouldRender = background || elements.length > 0;
+
+type CreativeElement = {
+  type?: string;
+  src?: string;
+  id?: string;
+  piece?: string;
+};
+
+const shouldRenderAsImg = (element: CreativeElement) => {
+  return Boolean(element.src) && element.type !== "panel";
+};
+---
+{shouldRender && (
+  <div class="creative-layer" data-creative-section={section} aria-hidden="true">
+    {background && (
+      <div
+        class={getCreativeBackgroundClass(background)}
+        style={styleObjectToString(getCreativeBackgroundStyle(background))}
+      ></div>
+    )}
+
+    {elements.map((element: CreativeElement) => (
+      shouldRenderAsImg(element) ? (
+        <img
+          class={getCreativeElementClass(element)}
+          src={element.src}
+          alt=""
+          data-creative-id={element.id}
+          data-piece={element.piece}
+          loading="lazy"
+          style={styleObjectToString(getCreativeElementStyle(element))}
+        />
+      ) : (
+        <span
+          class={getCreativeElementClass(element)}
+          data-creative-id={element.id}
+          data-piece={element.piece}
+          style={styleObjectToString(getCreativeElementStyle(element))}
+        ></span>
+      )
+    ))}
+  </div>
+)}

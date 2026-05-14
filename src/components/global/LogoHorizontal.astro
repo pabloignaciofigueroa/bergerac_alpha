@@ -1,0 +1,41 @@
+---
+/*
+  Logotipo horizontal oficial Bergerac desde LOGOTIPO HORIZONTAL.ai.
+*/
+const {
+  variant = "color",
+  size = 36,
+  wordmarkSize = "md",
+  href = "/",
+  class: className = ""
+} = Astro.props;
+
+const safeVariant = ["color", "black", "white"].includes(variant) ? variant : "color";
+const src = `/assets/brand/logotipo-horizontal-${safeVariant}.svg`;
+const logoHeight = wordmarkSize === "lg"
+  ? `clamp(${size}px, 5vw, ${Math.round(size * 1.45)}px)`
+  : `${size}px`;
+---
+<a
+  class={`logo-horizontal logo-horizontal--${wordmarkSize} ${className}`}
+  href={href}
+  aria-label="Bergerac — Inicio"
+  style={`--logo-horizontal-height: ${logoHeight};`}
+>
+  <img class="logo-horizontal__asset" src={src} alt="" loading="eager" decoding="async" />
+</a>
+
+<style>
+  .logo-horizontal {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .logo-horizontal__asset {
+    display: block;
+    width: auto;
+    height: var(--logo-horizontal-height);
+  }
+</style>

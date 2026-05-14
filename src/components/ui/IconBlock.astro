@@ -1,0 +1,44 @@
+---
+/*
+  src/components/ui/IconBlock.astro
+  Bloque ícono + título + texto. Ícono Lucide obligatorio.
+*/
+import { resolveIcon, type IconName } from "./_icons";
+
+interface Props {
+  icon: IconName;
+  title: string;
+  lead?: string;
+  tone?: "ink" | "purple" | "magenta" | "amber" | "blue";
+  align?: "left" | "center";
+  class?: string;
+}
+
+const {
+  icon,
+  title,
+  lead,
+  tone = "purple",
+  align = "left",
+  class: className = "",
+} = Astro.props as Props;
+
+const Icon = resolveIcon(icon);
+
+const classes = [
+  "ui-iconblock",
+  `ui-iconblock--tone-${tone}`,
+  `ui-iconblock--align-${align}`,
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+---
+<div class={classes}>
+  {Icon && (
+    <span class="ui-iconblock__icon" aria-hidden="true"><Icon size={28} stroke-width={2} /></span>
+  )}
+  <h3 class="ui-iconblock__title">{title}</h3>
+  {lead && <p class="ui-iconblock__lead">{lead}</p>}
+  <slot />
+</div>

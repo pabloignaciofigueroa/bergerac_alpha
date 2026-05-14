@@ -1,0 +1,27 @@
+---
+/*
+  Wordmark oficial Bergerac outlineado desde WORDMARK.ai.
+*/
+const { variant = "black", size = "md", class: className = "" } = Astro.props;
+const safeVariant = ["color", "black", "white"].includes(variant) ? variant : "black";
+const src = `/assets/brand/wordmark-${safeVariant}.svg`;
+---
+<img
+  class={`wordmark wordmark--${safeVariant} wordmark--${size} ${className}`}
+  src={src}
+  alt="Bergerac"
+  loading="eager"
+  decoding="async"
+/>
+
+<style>
+  .wordmark {
+    display: inline-block;
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  .wordmark--sm { height: 20px; }
+  .wordmark--md { height: 28px; }
+  .wordmark--lg { height: clamp(48px, 6vw, 84px); }
+</style>

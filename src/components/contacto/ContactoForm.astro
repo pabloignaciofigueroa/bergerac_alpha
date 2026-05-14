@@ -1,0 +1,62 @@
+---
+import CreativeLayer from "../creative/CreativeLayer.astro";
+import "../../styles/contacto/contacto-form.css";
+
+const { content } = Astro.props;
+
+type ContactField = {
+  label: string;
+  name: string;
+  type: "text" | "email" | "textarea";
+  required?: boolean;
+};
+---
+<section id="contact" class="final-cta creative-surface" aria-label="Hablemos">
+  <CreativeLayer section="contacto" />
+
+  <div class="final-cta__container">
+    <div class="final-cta__text">
+      <p class="final-cta__eyebrow">{content.eyebrow || "Construyamos"}</p>
+      <h2 class="final-cta__title">{content.title}</h2>
+      <p class="final-cta__subtitle">{content.subtitle}</p>
+    </div>
+
+    {content.image && (
+      <figure class="final-cta__media">
+        <img src={content.image} alt={content.imageAlt ?? ""} loading="lazy" decoding="async" />
+      </figure>
+    )}
+
+    <form class="final-cta__form" data-cta-form onsubmit="event.preventDefault(); this.classList.add('is-sent');">
+      <div class="final-cta__form-row">
+        {content.form.fields
+          .filter((f: ContactField) => f.name === "name" || f.name === "email")
+          .map((f: ContactField) => (
+          <label class="final-cta__field">
+            <span class="final-cta__field-label">{f.label}</span>
+            <input class="final-cta__input" type={f.type === "email" ? "email" : "text"} name={f.name} required={f.required} />
+          </label>
+        ))}
+      </div>
+
+      <label class="final-cta__field">
+        <span class="final-cta__field-label">Empresa (opcional)</span>
+        <input class="final-cta__input" type="text" name="company" />
+      </label>
+
+      <label class="final-cta__field">
+        <span class="final-cta__field-label">Mensaje</span>
+        <textarea class="final-cta__input final-cta__input--area" name="message" rows="4" required></textarea>
+      </label>
+
+      <button class="btn btn--primary btn--lg btn--magnetic final-cta__submit" type="submit">
+        {content.form.submit}
+        <span class="btn__arrow" aria-hidden="true">→</span>
+      </button>
+
+      <p class="final-cta__sent" aria-live="polite">
+        Gracias. Te respondemos en menos de 24 horas.
+      </p>
+    </form>
+  </div>
+</section>

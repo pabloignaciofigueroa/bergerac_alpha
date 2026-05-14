@@ -1,0 +1,27 @@
+---
+import "../../styles/tecnologia/tecnologia-cta.css";
+
+const { content } = Astro.props;
+---
+<section class="tecnologia-cta" aria-label="Próximo paso — Tecnología">
+  {content.background && (
+    <img
+      class="tecnologia-cta__bg"
+      src={content.background}
+      alt={content.backgroundAlt ?? ""}
+      loading="lazy"
+      decoding="async"
+      aria-hidden="true"
+    />
+  )}
+
+  <div class="tecnologia-cta__container">
+    <p class="tecnologia-cta__eyebrow">{content.eyebrow}</p>
+    <h2 class="tecnologia-cta__title">{content.title}</h2>
+    <p class="tecnologia-cta__subtitle">{content.subtitle}</p>
+    <a class="tecnologia-cta__btn" href={content.cta.href}>
+      {content.cta.label}
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>

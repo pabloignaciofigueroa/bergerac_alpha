@@ -1,0 +1,53 @@
+---
+import "../../styles/arquitectura/arquitectura-gallery.css";
+
+interface Project {
+  name: string;
+  category: string;
+  blurb?: string;
+  href: string;
+}
+
+const { content } = Astro.props as { content: { eyebrow?: string; title: string; sub: string; projects: Project[] } };
+const colorMap = ["purple", "magenta", "amber", "blue"];
+---
+<section id="work" class="work" aria-label="Caminos de evolucion de marca">
+  <div class="work__container">
+    <header class="work__header" data-animate-stagger>
+      <p class="work__eyebrow" data-animate="fade-up">{content.eyebrow || "Work"}</p>
+      <h2 class="work__title" data-animate="fade-up">{content.title}</h2>
+      <p class="work__sub" data-animate="fade-up">{content.sub}</p>
+    </header>
+
+    <div class="work__swiper swiper" data-arquitectura-gallery>
+      <div class="swiper-wrapper">
+        {content.projects.map((p: Project, i: number) => {
+          const tone = colorMap[i % colorMap.length];
+          return (
+            <a class={`swiper-slide work__card work__card--${tone}`} href={p.href} data-card-index={i}>
+              <div class="work__card-body">
+                <span class="work__card-index">0{i + 1}</span>
+                <div>
+                  <span class="work__card-cat">{p.category}</span>
+                  <h3 class="work__card-name">{p.name}</h3>
+                  {p.blurb && <p class="work__card-blurb">{p.blurb}</p>}
+                </div>
+                <span class="work__card-arrow" aria-hidden="true">&rarr;</span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+
+      <div class="work__swiper-controls" aria-hidden="true">
+        <button class="work__swiper-btn work__swiper-btn--prev" type="button" aria-label="Anterior">&larr;</button>
+        <div class="work__swiper-pagination swiper-pagination"></div>
+        <button class="work__swiper-btn work__swiper-btn--next" type="button" aria-label="Siguiente">&rarr;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "../../scripts/arquitectura/arquitectura-gallery.js";
+</script>

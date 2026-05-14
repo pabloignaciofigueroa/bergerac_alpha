@@ -1,0 +1,36 @@
+---
+/*
+  src/components/ui/VisualFrame.astro
+  Marco visual editorial para mockups, imágenes o cualquier slot visual.
+  Soporta proporciones controladas y tono de fondo por marca.
+*/
+interface Props {
+  ratio?: "1/1" | "16/9" | "4/5" | "3/4" | "21/9";
+  tone?: "gray" | "ink" | "purple" | "magenta" | "amber" | "blue" | "white";
+  rounded?: "sm" | "md" | "lg";
+  class?: string;
+}
+
+const {
+  ratio = "4/5",
+  tone = "gray",
+  rounded = "lg",
+  class: className = "",
+} = Astro.props as Props;
+
+const classes = [
+  "ui-frame",
+  `ui-frame--tone-${tone}`,
+  `ui-frame--rounded-${rounded}`,
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+
+const style = `--ui-frame-ratio: ${ratio};`;
+---
+<figure class={classes} style={style}>
+  <div class="ui-frame__inner">
+    <slot />
+  </div>
+</figure>

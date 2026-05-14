@@ -1,0 +1,33 @@
+---
+import CreativeLayer from "../creative/CreativeLayer.astro";
+import "../../styles/arquitectura/hero-arquitectura.css";
+
+const { content } = Astro.props;
+---
+<section class="hero-arquitectura creative-surface" aria-label="Hero — Arquitectura">
+  <CreativeLayer section="arquitectura" />
+
+  <div class="hero-arquitectura__container">
+    <p class="hero-arquitectura__eyebrow" data-arq-hero>
+      <span class="hero-arquitectura__eyebrow-dot" aria-hidden="true"></span>
+      {content.eyebrow}
+    </p>
+
+    <h1 class="hero-arquitectura__title" data-kinetic-title>{content.title}</h1>
+
+    {content.subtitle && (
+      <p class="hero-arquitectura__subtitle">{content.subtitle}</p>
+    )}
+
+    {content.ctas && (
+      <div class="hero-arquitectura__ctas">
+        {content.ctas.map((cta: { label: string; href: string; variant?: string }) => (
+          <a class={`btn btn--${cta.variant || "primary"} btn--lg`} href={cta.href}>
+            {cta.label}
+            <span class="btn__arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    )}
+  </div>
+</section>

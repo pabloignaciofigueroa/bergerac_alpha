@@ -1,0 +1,16 @@
+---
+import "../../styles/arquitectura/arquitectura-cta.css";
+
+const { content } = Astro.props;
+---
+<section class="arquitectura-cta" aria-label="Próximo paso — Arquitectura">
+  <div class="arquitectura-cta__container">
+    <p class="arquitectura-cta__eyebrow">{content.eyebrow}</p>
+    <h2 class="arquitectura-cta__title">{content.title}</h2>
+    <p class="arquitectura-cta__subtitle">{content.subtitle}</p>
+    <a class="arquitectura-cta__btn" href={content.cta.href}>
+      {content.cta.label}
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>

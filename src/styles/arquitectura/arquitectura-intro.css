@@ -1,0 +1,212 @@
+/*
+  src/styles/home/services-disassemble.css
+*/
+
+.services {
+  position: relative;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(245, 166, 35, 0.08), transparent 26%),
+    linear-gradient(180deg, #fffdf8 0%, #fbfaf4 100%);
+}
+
+.services__pin {
+  position: relative;
+  padding: 72px var(--container-pad);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.services__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.services__header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.services__eyebrow {
+  font-size: var(--text-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-purple);
+  margin-bottom: 12px;
+}
+
+.services__title {
+  font-size: var(--text-h2);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--color-black);
+  max-width: 18ch;
+  margin: 0 auto;
+}
+
+.services__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 380px;
+  overflow: visible;
+}
+
+.services__center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 1;
+}
+
+.services__big-iso {
+  width: clamp(440px, 56vw, 680px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 30px 60px rgba(123, 34, 212, 0.15));
+}
+
+.services__cards {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  width: 100%;
+  max-width: 920px;
+}
+
+.services__card {
+  --service-tone: var(--color-purple);
+  --service-soft: rgba(123, 34, 212, 0.18);
+  position: relative;
+  background: linear-gradient(135deg, var(--service-soft) 0%, rgba(255, 255, 255, 0.92) 64%);
+  border: 1px solid color-mix(in srgb, var(--service-tone), transparent 68%);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: 0 18px 48px rgba(26, 26, 26, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 200px;
+  backdrop-filter: blur(12px);
+  animation: servicesCardFloat 3.2s var(--ease-in-out-sine) infinite alternate;
+  transition: transform 0.3s var(--ease-out-power3),
+              box-shadow 0.3s var(--ease-out-power3);
+}
+
+.services__card--magenta {
+  --service-tone: var(--color-magenta);
+  --service-soft: rgba(232, 25, 122, 0.22);
+}
+
+.services__card--amber {
+  --service-tone: var(--color-amber);
+  --service-soft: rgba(245, 166, 35, 0.26);
+}
+
+.services__card--purple {
+  --service-tone: var(--color-purple);
+  --service-soft: rgba(123, 34, 212, 0.22);
+}
+
+.services__card--blue {
+  --service-tone: var(--color-blue);
+  --service-soft: rgba(0, 170, 255, 0.22);
+}
+
+.services__card:nth-child(2) { animation-duration: 3.5s; animation-delay: -0.45s; }
+.services__card:nth-child(3) { animation-duration: 3.8s; animation-delay: -0.9s; }
+.services__card:nth-child(4) { animation-duration: 3.4s; animation-delay: -1.25s; }
+
+.services__card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.services__card-chip {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  filter: saturate(1.5) drop-shadow(0 10px 18px color-mix(in srgb, var(--service-tone), transparent 68%));
+  animation: servicesChipBob 1.9s var(--ease-in-out-sine) infinite alternate;
+}
+
+.services__card:nth-child(2) .services__card-chip { animation-delay: -0.35s; }
+.services__card:nth-child(3) .services__card-chip { animation-delay: -0.7s; }
+.services__card:nth-child(4) .services__card-chip { animation-delay: -1.05s; }
+
+.services__card--magenta .services__card-title { color: #c51066; }
+.services__card--amber .services__card-title { color: #9a6100; }
+.services__card--purple .services__card-title { color: var(--color-purple); }
+.services__card--blue .services__card-title { color: #0078c8; }
+
+.services__card-title {
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--color-black);
+}
+
+.services__card-blurb {
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(26, 26, 26, 0.65);
+  margin: 0;
+}
+
+.services__card-num {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--service-tone);
+  opacity: 0.82;
+}
+
+@keyframes servicesCardFloat {
+  0% {
+    translate: 0 0;
+    rotate: -0.25deg;
+  }
+  100% {
+    translate: 0 -12px;
+    rotate: 0.35deg;
+  }
+}
+
+@keyframes servicesChipBob {
+  0% {
+    translate: 0 0;
+    rotate: -1deg;
+  }
+  100% {
+    translate: 3px -5px;
+    rotate: 2deg;
+  }
+}
+
+@media (max-width: 720px) {
+  .services__pin { padding: 80px 18px; min-height: auto; }
+  .services__stage { min-height: auto; }
+  .services__center { position: relative; margin-bottom: 32px; }
+  .services__cards { grid-template-columns: 1fr; max-width: 560px; }
+  .services__card { min-height: 160px; padding: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services__card,
+  .services__card-chip {
+    animation: none;
+    translate: none;
+    rotate: none;
+  }
+}

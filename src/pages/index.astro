@@ -1,0 +1,8 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import HomePage from "../components/home/HomePage.astro";
+import data from "../data/home.json";
+---
+<MainLayout title={data.meta.title} description={data.meta.description}>
+  <HomePage data={data} />
+</MainLayout>

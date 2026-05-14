@@ -1,0 +1,54 @@
+/*
+  src/styles/arquitectura/arquitectura-cta.css
+*/
+
+.arquitectura-cta {
+  position: relative;
+  padding: clamp(56px, 7vw, 96px) var(--container-pad);
+  background: var(--color-amber);
+  color: var(--color-black);
+}
+
+.arquitectura-cta__container {
+  max-width: 880px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.arquitectura-cta__eyebrow {
+  font-size: var(--text-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.arquitectura-cta__title {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+
+.arquitectura-cta__subtitle {
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.5;
+  max-width: 56ch;
+  margin: 0 auto 28px;
+}
+
+.arquitectura-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 32px;
+  border-radius: var(--radius-pill);
+  background: var(--color-black);
+  color: var(--color-white);
+  font-weight: 600;
+  transition: transform 0.3s var(--ease-out-power3);
+}
+
+.arquitectura-cta__btn:hover { transform: translateY(-3px); }

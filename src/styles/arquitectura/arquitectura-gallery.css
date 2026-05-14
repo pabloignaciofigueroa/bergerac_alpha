@@ -1,0 +1,318 @@
+/*
+  src/styles/arquitectura/arquitectura-gallery.css
+  Slider editorial sobre foto: evita repetir las figuras del hero.
+*/
+
+.work {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 88px var(--container-pad);
+  background: #fbfaf6;
+}
+
+.work::before,
+.work::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.work::before {
+  z-index: 0;
+  background-image: url("/assets/images/arquitectura/06_bergerac_presentacion_cliente_estrategia.webp");
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.03);
+}
+
+.work::after {
+  z-index: 0;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.74) 46%, rgba(255, 255, 255, 0.58) 100%),
+    radial-gradient(circle at 16% 24%, rgba(245, 166, 35, 0.22), transparent 32%),
+    radial-gradient(circle at 88% 18%, rgba(0, 170, 255, 0.18), transparent 30%);
+  backdrop-filter: blur(1px);
+}
+
+.work__container {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container-xl);
+  margin: 0 auto;
+}
+
+.work__header {
+  margin-bottom: 48px;
+  max-width: 760px;
+}
+
+.work__eyebrow {
+  font-size: var(--text-eyebrow);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-blue);
+  margin-bottom: 12px;
+}
+
+.work__title {
+  font-size: var(--text-h2);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--color-black);
+  margin-bottom: 16px;
+  max-width: 14ch;
+}
+
+.work__sub {
+  font-size: 17px;
+  color: rgba(26, 26, 26, 0.68);
+  max-width: 58ch;
+}
+
+.work__swiper {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.work__swiper .swiper-wrapper {
+  align-items: stretch;
+}
+
+.work__card {
+  --work-tone: var(--color-purple);
+  --work-soft: rgba(123, 34, 212, 0.12);
+  position: relative;
+  display: block;
+  min-height: 330px;
+  height: auto;
+  color: var(--color-black);
+  text-decoration: none;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  box-shadow: 0 24px 70px rgba(26, 26, 26, 0.14);
+  backdrop-filter: blur(18px);
+  transition: transform 0.28s var(--ease-out-power3),
+              box-shadow 0.28s var(--ease-out-power3),
+              background 0.28s var(--ease-out-power3);
+}
+
+.work__card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 8px;
+  background: var(--work-tone);
+}
+
+.work__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, var(--work-soft) 0%, transparent 54%),
+    radial-gradient(circle at 86% 18%, var(--work-soft), transparent 30%);
+  pointer-events: none;
+}
+
+.work__card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 34px 90px rgba(26, 26, 26, 0.18);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.work__card--purple {
+  --work-tone: var(--color-purple);
+  --work-soft: rgba(123, 34, 212, 0.15);
+}
+
+.work__card--magenta {
+  --work-tone: var(--color-magenta);
+  --work-soft: rgba(232, 25, 122, 0.14);
+}
+
+.work__card--amber {
+  --work-tone: var(--color-amber);
+  --work-soft: rgba(245, 166, 35, 0.18);
+}
+
+.work__card--blue {
+  --work-tone: var(--color-blue);
+  --work-soft: rgba(0, 170, 255, 0.14);
+}
+
+.work__card-body {
+  position: relative;
+  z-index: 1;
+  min-height: 330px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 28px 30px 28px 34px;
+}
+
+.work__card-index {
+  align-self: flex-start;
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background: var(--work-tone);
+  color: var(--color-white);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  box-shadow: 0 16px 34px color-mix(in srgb, var(--work-tone), transparent 72%);
+}
+
+.work__card-cat {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--work-tone), var(--color-black) 20%);
+  margin-bottom: 8px;
+  font-weight: 800;
+}
+
+.work__card-name {
+  font-size: clamp(28px, 2.6vw, 38px);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  margin: 0;
+}
+
+.work__card-blurb {
+  max-width: 42ch;
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(26, 26, 26, 0.66);
+}
+
+.work__card-arrow {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-black);
+  color: var(--color-white);
+  font-size: 18px;
+  transition: transform 0.22s var(--ease-out-power3),
+              background 0.22s var(--ease-out-power3);
+}
+
+.work__card:hover .work__card-arrow {
+  background: var(--work-tone);
+  transform: translateX(4px) rotate(-10deg);
+}
+
+.work__swiper-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 34px;
+  pointer-events: auto;
+}
+
+.work__swiper-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(26, 26, 26, 0.12);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--color-black);
+  font-size: 18px;
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+  transition: transform 0.2s var(--ease-out-power3),
+              background 0.2s var(--ease-out-power3),
+              color 0.2s var(--ease-out-power3),
+              border-color 0.2s var(--ease-out-power3);
+}
+
+.work__swiper-btn:hover {
+  background: var(--color-black);
+  color: var(--color-white);
+  border-color: var(--color-black);
+  transform: translateY(-2px);
+}
+
+.work__swiper-btn.swiper-button-disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.work__swiper-pagination.swiper-pagination {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+}
+
+.work__swiper-pagination .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background: rgba(26, 26, 26, 0.2);
+  opacity: 1;
+  transition: background 0.2s var(--ease-out-power3),
+              transform 0.2s var(--ease-out-power3);
+}
+
+.work__swiper-pagination .swiper-pagination-bullet-active {
+  background: var(--color-black);
+  transform: scale(1.25);
+}
+
+@media (max-width: 760px) {
+  .work {
+    padding: 72px 18px;
+  }
+
+  .work::after {
+    background: rgba(255, 255, 255, 0.76);
+  }
+
+  .work__header {
+    margin-bottom: 34px;
+  }
+
+  .work__title {
+    max-width: 11ch;
+  }
+
+  .work__card,
+  .work__card-body {
+    min-height: 360px;
+  }
+
+  .work__card-body {
+    padding: 24px 24px 24px 28px;
+  }
+
+  .work__swiper-controls {
+    gap: 16px;
+    margin-top: 28px;
+  }
+
+  .work__swiper-btn {
+    width: 42px;
+    height: 42px;
+  }
+}

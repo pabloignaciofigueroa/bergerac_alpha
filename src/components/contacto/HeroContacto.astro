@@ -1,0 +1,12 @@
+---
+import "../../styles/contacto/hero-contacto.css";
+
+const { content } = Astro.props;
+---
+<section class="hero-contacto" aria-label="Hero — Contacto">
+  <div class="hero-contacto__container">
+    <p class="hero-contacto__eyebrow">{content.eyebrow}</p>
+    <h1 class="hero-contacto__title" data-kinetic-title>{content.title}</h1>
+    {content.subtitle && <p class="hero-contacto__subtitle">{content.subtitle}</p>}
+  </div>
+</section>

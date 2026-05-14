@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "title": "Arquitectura — Bergerac",
+    "description": "Pilares de servicio, casos de evolución y método de trabajo. Refresh, rebranding, web y sistema gráfico aplicados con criterio."
+  },
+  "hero": {
+    "eyebrow": "Arquitectura · Servicios · Método",
+    "title": "Diseño con narrativa visual.",
+    "subtitle": "Cuatro pilares de servicio, una galería de caminos de evolución y un método de trabajo paso a paso.",
+    "ctas": [
+      { "label": "Ver método",  "href": "#method",   "variant": "primary" },
+      { "label": "Hablemos",    "href": "/contacto", "variant": "secondary" }
+    ]
+  },
+  "intro": {
+    "eyebrow": "Servicios",
+    "title": "Servicios que convierten identidad en presencia.",
+    "pillars": [
+      { "key": "refresh",    "label": "Refresh visual",  "piece": "magenta", "blurb": "Actualizamos tu identidad manteniendo lo que la hace reconocible y única." },
+      { "key": "rebranding", "label": "Rebranding",      "piece": "amber",   "blurb": "Rediseño estratégico y visual para preparar tu marca para una nueva etapa." },
+      { "key": "web",        "label": "Diseño web",      "piece": "purple",  "blurb": "Sitios y landing pages con impacto y una experiencia pensada para convertir." },
+      { "key": "system",     "label": "Sistema gráfico", "piece": "blue",    "blurb": "Componentes y recursos para que tu marca funcione en todos los soportes." }
+    ]
+  },
+  "gallery": {
+    "eyebrow": "Evolución",
+    "title": "Refresh, rebranding o evolución completa.",
+    "sub": "Cada marca necesita un nivel distinto de intervención. La pregunta central es qué debe conservar para seguir siendo reconocible y qué debe cambiar para crecer.",
+    "projects": [
+      { "name": "Refresh visual",     "category": "Ordenar sin romper", "blurb": "Cuando la marca tiene una base reconocible, pero necesita limpieza, consistencia y una presencia digital más profesional.", "href": "/contacto" },
+      { "name": "Rebranding completo","category": "Nueva etapa",        "blurb": "Cuando la identidad ya no representa lo que la empresa es o necesita conectar con nuevos públicos y mercados.",            "href": "/contacto" },
+      { "name": "Evolución progresiva","category": "Cambio por etapas", "blurb": "Ideal para marcas con trayectoria, clientes habituales o presencia local consolidada, donde el cambio debe ser gradual y bien comunicado.", "href": "/contacto" },
+      { "name": "Aplicación real",    "category": "Marca en uso",       "blurb": "Probamos la identidad en web, redes, propuestas, presentaciones, botones y piezas comerciales para comprobar que funcione.",  "href": "/branding" }
+    ]
+  },
+  "process": {
+    "eyebrow": "Método",
+    "title": "Una marca lista para usarse.",
+    "lead": "Nuestro proceso comienza con escuchar y entender. Después ordenamos estrategia, exploramos caminos visuales, refinamos sistema y llevamos la marca al mundo real.",
+    "steps": [
+      { "title": "Escuchar y entender",   "body": "Revisamos estado actual, objetivos, público, competencia y soportes de comunicación antes de diseñar." },
+      { "title": "Definir dirección",     "body": "Acordamos si la marca debe sentirse más corporativa, cercana, premium, audaz, técnica, institucional, creativa o comercial." },
+      { "title": "Explorar y refinar",    "body": "Probamos caminos, descartamos lo que no aporta y ajustamos proporciones, colores, tipografías, jerarquías y aplicaciones." },
+      { "title": "Aplicar en el mundo real","body": "Llevamos la identidad a redes, web, piezas comerciales, papelería, mockups, presentaciones, botones y landing pages.", "image": "/assets/images/arquitectura/06_bergerac_presentacion_cliente_estrategia.webp", "imageAlt": "Presentación de propuesta estratégica frente a cliente." }
+    ],
+    "web": {
+      "title": "Tu marca necesita un espacio propio.",
+      "body": "Diseñamos sitios web y landing pages que no se sienten como plantillas genéricas. La web debe cargar rápido, adaptarse al celular, guiar al usuario, facilitar el contacto y transmitir carácter."
+    },
+    "result": {
+      "title": "El resultado",
+      "body": "Una marca más clara, más fuerte y mejor posicionada. Una presencia visual y digital que ayuda a vender mejor, presentarse mejor, competir mejor y generar más confianza."
+    }
+  },
+  "imageBreak": {
+    "src": "/assets/images/arquitectura/09_bergerac_arquitectura_informacion_wireframes.webp",
+    "alt": "Mesa de planificación con wireframes, arquitectura de información y flujo de navegación."
+  },
+  "cta": {
+    "eyebrow": "Próximo paso",
+    "title": "¿Conversamos sobre tu proyecto?",
+    "subtitle": "Cuéntanos qué necesita tu marca. Te respondemos con una propuesta concreta en menos de 24 horas.",
+    "cta": { "label": "Iniciar conversación", "href": "/contacto" }
+  }
+}

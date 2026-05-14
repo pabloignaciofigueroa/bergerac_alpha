@@ -1,0 +1,8 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import ContactoPage from "../components/contacto/ContactoPage.astro";
+import data from "../data/contacto.json";
+---
+<MainLayout title={data.meta.title} description={data.meta.description}>
+  <ContactoPage data={data} />
+</MainLayout>

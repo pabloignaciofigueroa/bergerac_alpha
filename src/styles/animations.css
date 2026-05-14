@@ -1,0 +1,106 @@
+/*
+  src/styles/animations.css
+  Keyframes y estados iniciales reutilizables para todas las secciones.
+  Cada sección puede declarar sus propias animaciones; estas son las base.
+*/
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-down {
+  from { opacity: 0; transform: translateY(-24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-left {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fade-right {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.6; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Estados iniciales reusables para JS/GSAP */
+.is-hidden { opacity: 0; visibility: hidden; }
+.is-invisible { opacity: 0; }
+.is-revealed { opacity: 1; visibility: visible; }
+
+/* Helpers de transición */
+.anim-fade-in   { animation: fade-in   var(--ease-out-power3, ease) both; }
+.anim-fade-up   { animation: fade-up   var(--ease-out-power3, ease) both; }
+.anim-fade-down { animation: fade-down var(--ease-out-power3, ease) both; }
+.anim-scale-in  { animation: scale-in  var(--ease-out-back, ease) both; }
+
+/* Duraciones */
+:root {
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 600ms;
+  --duration-xslow: 1200ms;
+}
+
+.anim-fast  { animation-duration: var(--duration-fast); }
+.anim-base  { animation-duration: var(--duration-base); }
+.anim-slow  { animation-duration: var(--duration-slow); }
+.anim-xslow { animation-duration: var(--duration-xslow); }
+
+/* ─────────────────────────────────────────
+   Sistema [data-animate] — Capa 1
+   Aparición de elementos al entrar en viewport.
+   Activado por motion-utils.js (IntersectionObserver).
+   ───────────────────────────────────────── */
+[data-animate] {
+  opacity: 0;
+  transition:
+    opacity var(--transition-slow, 700ms ease),
+    transform var(--transition-slow, 700ms ease);
+  will-change: opacity, transform;
+}
+[data-animate="fade-up"]    { transform: translateY(24px); }
+[data-animate="fade-down"]  { transform: translateY(-24px); }
+[data-animate="fade-left"]  { transform: translateX(-24px); }
+[data-animate="fade-right"] { transform: translateX(24px); }
+[data-animate="scale-in"]   { transform: scale(0.94); }
+[data-animate="fade"]       { transform: none; }
+
+[data-animate].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Stagger por índice (--i lo setea motion-utils.js) */
+[data-animate-stagger] > [data-animate] {
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-animate] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

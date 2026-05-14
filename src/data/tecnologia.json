@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "title": "Tecnología — Bergerac",
+    "description": "Web, motion, código y experiencia digital. Diseñamos para un mundo donde todos compiten por segundos de atención."
+  },
+  "hero": {
+    "eyebrow": "Tecnología · Motion · Code",
+    "title": "Presencia digital con carácter.",
+    "subtitle": "Web, landing pages, motion, contenido y experiencia. Una base propia que transmite confianza y se mueve con el mundo."
+  },
+  "intro": {
+    "eyebrow": "Presencia digital",
+    "title": "Diseñamos para un mundo donde todos compiten por segundos de atención.",
+    "lead": "Instagram puede atraer la atención, pero una marca sólida necesita una base propia: web, landing pages, contenido, piezas gráficas y una experiencia digital que transmita confianza.",
+    "codeLines": [
+      "no basta con estar presente;",
+      "hay que destacar;",
+      "no basta con tener información;",
+      "hay que ordenarla;",
+      "no basta con verse bien;",
+      "hay que ser claro, memorable y reconocible;"
+    ],
+    "statsTitle": "Ecosistema",
+    "stats": [
+      { "value": 3,   "suffix": "",  "prefix": "", "label": "segundos para captar interés",   "format": "" },
+      { "value": 360, "suffix": "°", "prefix": "", "label": "mirada sobre marca y canales",   "format": "" },
+      { "value": 1,   "suffix": "",  "prefix": "", "label": "sistema visual coherente",       "format": "" }
+    ],
+    "badgesTitle": "Soportes",
+    "techBadges": ["Instagram", "Landing page", "Sitio web", "Carruseles", "Campañas", "Presentaciones", "UI", "Motion"]
+  },
+  "imageBreak": {
+    "src": "/assets/images/tecnologia/07_bergerac_workshop_tecnologia_ai.webp",
+    "alt": "Equipo Bergerac trabajando en pantalla colaborativa con flujos digitales y proceso de diseño."
+  },
+  "cta": {
+    "eyebrow": "Próximo paso",
+    "title": "¿Necesitas una web o presencia digital?",
+    "subtitle": "Diseñamos sitios y landing pages que no se sienten plantillas. Carga rápida, mobile-first, foco en conversión.",
+    "background": "/assets/images/contacto/04_bergerac_recepcion_confianza_contacto.webp",
+    "backgroundAlt": "Recepción Bergerac con identidad visual aplicada.",
+    "cta": { "label": "Iniciar conversación", "href": "/contacto" }
+  }
+}

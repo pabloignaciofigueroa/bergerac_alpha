@@ -1,0 +1,27 @@
+---
+/*
+  src/components/ui/Badge.astro
+  Etiqueta pill compacta, tono por marca.
+*/
+interface Props {
+  tone?: "ink" | "purple" | "magenta" | "amber" | "blue" | "gray";
+  size?: "sm" | "md";
+  class?: string;
+}
+
+const {
+  tone = "ink",
+  size = "md",
+  class: className = "",
+} = Astro.props as Props;
+
+const classes = [
+  "ui-badge",
+  `ui-badge--tone-${tone}`,
+  `ui-badge--size-${size}`,
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+---
+<span class={classes}><slot /></span>

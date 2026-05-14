@@ -1,0 +1,15 @@
+---
+import CreativeLayer from "../creative/CreativeLayer.astro";
+import "../../styles/branding/hero-branding.css";
+
+const { content } = Astro.props;
+---
+<section class="hero-branding creative-surface" aria-label="Hero — Branding">
+  <CreativeLayer section="creativa" />
+
+  <div class="hero-branding__container">
+    <p class="hero-branding__eyebrow">{content.eyebrow}</p>
+    <h1 class="hero-branding__title" data-kinetic-title>{content.title}</h1>
+    {content.subtitle && <p class="hero-branding__subtitle">{content.subtitle}</p>}
+  </div>
+</section>

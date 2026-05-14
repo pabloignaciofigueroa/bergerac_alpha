@@ -1,0 +1,251 @@
+/*
+  src/styles/home/brand-method.css
+*/
+
+.brand-method {
+  position: relative;
+  background: var(--color-white);
+  padding: 80px var(--container-pad);
+}
+
+.brand-method__container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.brand-method__header {
+  max-width: 880px;
+  margin-bottom: 56px;
+}
+
+.brand-method__eyebrow,
+.brand-method__step-num,
+.brand-method__feature span {
+  font-size: var(--text-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.brand-method__eyebrow {
+  color: var(--color-blue);
+  margin-bottom: 12px;
+}
+
+.brand-method__title {
+  max-width: 12ch;
+  font-size: var(--text-h2);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 18px;
+}
+
+.brand-method__lead {
+  max-width: 720px;
+  font-size: clamp(18px, 1.6vw, 24px);
+  line-height: 1.45;
+  font-weight: 600;
+  color: rgba(26, 26, 26, 0.72);
+}
+
+.brand-method__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.brand-method__steps {
+  display: grid;
+  gap: 14px;
+}
+
+.brand-method__step {
+  --step-color: var(--color-purple);
+  --step-soft: rgba(123, 34, 212, 0.1);
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 22px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(26, 26, 26, 0.08);
+  background: linear-gradient(135deg, var(--step-soft) 0%, var(--color-white) 74%);
+  padding: 26px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 38px rgba(26, 26, 26, 0.04);
+}
+
+.brand-method__step::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 8px;
+  background: var(--step-color);
+}
+
+.brand-method__step--tone-purple {
+  --step-color: var(--color-purple);
+  --step-soft: rgba(123, 34, 212, 0.12);
+}
+
+.brand-method__step--tone-magenta {
+  --step-color: var(--color-magenta);
+  --step-soft: rgba(232, 25, 122, 0.12);
+}
+
+.brand-method__step--tone-amber {
+  --step-color: var(--color-amber);
+  --step-soft: rgba(245, 166, 35, 0.16);
+}
+
+.brand-method__step--tone-blue {
+  --step-color: var(--color-blue);
+  --step-soft: rgba(0, 170, 255, 0.12);
+}
+
+.brand-method__step--media {
+  grid-template-columns: 72px 1fr 200px;
+  align-items: center;
+}
+
+.brand-method__step-figure {
+  margin: 0;
+  height: 100%;
+  min-height: 140px;
+  border-radius: calc(var(--radius-lg) - 12px);
+  overflow: hidden;
+}
+
+.brand-method__step-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.brand-method__step-num {
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  background: var(--step-color);
+  color: var(--color-white);
+  box-shadow: 0 14px 28px rgba(26, 26, 26, 0.12);
+}
+
+.brand-method__step--tone-amber .brand-method__step-num {
+  color: var(--color-black);
+}
+
+.brand-method__step h3,
+.brand-method__feature h3 {
+  font-size: clamp(24px, 2.2vw, 34px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+
+.brand-method__step h3 {
+  color: var(--step-color);
+}
+
+.brand-method__step--tone-amber h3 {
+  color: #9a6100;
+}
+
+.brand-method__step p,
+.brand-method__feature p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(26, 26, 26, 0.65);
+}
+
+.brand-method__side {
+  display: grid;
+  gap: 18px;
+}
+
+.brand-method__feature {
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  min-height: 260px;
+  border: 1px solid rgba(26, 26, 26, 0.08);
+}
+
+.brand-method__feature span {
+  display: inline-block;
+  margin-bottom: 18px;
+}
+
+.brand-method__feature--web {
+  position: relative;
+  background: rgba(18, 18, 18, 0.42);
+  color: var(--color-white);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.brand-method__feature--web::before,
+.brand-method__feature--web::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.brand-method__feature--web::before {
+  background-image: url("/assets/images/arquitectura/06_bergerac_presentacion_cliente_estrategia.webp");
+  background-size: cover;
+  background-position: center;
+  z-index: -2;
+}
+
+.brand-method__feature--web::after {
+  background: linear-gradient(135deg, rgba(18, 18, 18, 0.66) 0%, rgba(18, 18, 18, 0.28) 100%);
+  z-index: -1;
+}
+
+.brand-method__feature--web > * {
+  position: relative;
+  z-index: 1;
+}
+
+.brand-method__feature--web span {
+  color: var(--color-amber);
+}
+
+.brand-method__feature--web p {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.brand-method__feature--result {
+  background: rgba(0, 170, 255, 0.08);
+}
+
+.brand-method__feature--result span {
+  color: var(--color-blue);
+}
+
+@media (max-width: 900px) {
+  .brand-method {
+    padding: 90px 18px;
+  }
+
+  .brand-method__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-method__step,
+  .brand-method__step--media {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .brand-method__step-figure {
+    min-height: 160px;
+    aspect-ratio: 16 / 9;
+  }
+}

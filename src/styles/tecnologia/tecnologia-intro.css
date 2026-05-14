@@ -1,0 +1,269 @@
+/*
+  src/styles/home/motion-lab.css
+  Fondo blanco. Cards con acentos oscuros — el contraste lo da el negro de las cards.
+*/
+
+.motion-lab {
+  position: relative;
+  background: var(--color-white);
+  padding: 80px var(--container-pad);
+}
+
+.motion-lab__container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.motion-lab__header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.motion-lab__eyebrow {
+  font-size: var(--text-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-amber);
+  margin-bottom: 12px;
+}
+
+.motion-lab__title {
+  font-size: var(--text-h2);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  max-width: 20ch;
+  margin: 0 auto;
+  color: var(--color-amber);
+}
+
+.motion-lab__lead {
+  max-width: 760px;
+  margin: 22px auto 0;
+  font-size: clamp(17px, 1.5vw, 22px);
+  line-height: 1.5;
+  font-weight: 600;
+  color: rgba(26, 26, 26, 0.68);
+}
+
+.motion-lab__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 18px;
+  perspective: 1400px;
+}
+
+.motion-lab__card {
+  background: var(--color-white);
+  border: 1px solid rgba(26, 26, 26, 0.08);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  overflow: hidden;
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* --- code card --- */
+.motion-lab__card--code {
+  background:
+    linear-gradient(135deg, rgba(13, 13, 13, 0.8) 0%, rgba(13, 13, 13, 0.68) 100%),
+    url("/assets/images/tecnologia/07_bergerac_workshop_tecnologia_ai.webp");
+  background-size: cover;
+  background-position: center;
+  color: #ddd;
+  grid-column: 1 / 2;
+  grid-row: 1 / 3;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 24px 70px rgba(13, 13, 13, 0.22);
+}
+
+.motion-lab__card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 18px;
+}
+
+.motion-lab__dots { display: flex; gap: 6px; }
+.motion-lab__dots span {
+  width: 11px; height: 11px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+}
+.motion-lab__dots span:nth-child(1) { background: #ff5f56; }
+.motion-lab__dots span:nth-child(2) { background: #ffbd2e; }
+.motion-lab__dots span:nth-child(3) { background: #27c93f; }
+
+.motion-lab__card-label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.motion-lab__code {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(16px, 1.45vw, 21px);
+  line-height: 1.85;
+  font-weight: 700;
+  color: #e6e6e6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.motion-lab__code .cm-key { color: var(--color-magenta); }
+.motion-lab__code .cm-var { color: var(--color-amber); }
+.motion-lab__code .cm-str { color: var(--color-blue); }
+.motion-lab__code .cm-num { color: var(--color-purple); }
+.motion-lab__code .cm-op  { color: rgba(255, 255, 255, 0.6); }
+
+/* --- stats card --- */
+.motion-lab__card--stats {
+  background: var(--color-gray);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.motion-lab__card-h3 {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(26, 26, 26, 0.55);
+  font-weight: 700;
+  font-family: var(--font-body);
+  margin: 0;
+}
+
+.motion-lab__stats {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.motion-lab__stat {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.motion-lab__stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.4vw, 56px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: var(--color-black);
+  line-height: 1;
+}
+
+.motion-lab__stat-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(26, 26, 26, 0.55);
+  letter-spacing: 0.04em;
+}
+
+/* --- badges card --- */
+.motion-lab__card--badges { background: var(--color-white); }
+
+.motion-lab__badges {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.motion-lab__badge {
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(26, 26, 26, 0.12);
+  background: var(--color-white);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-black);
+  transition: background 0.25s var(--ease-out-power3),
+              color 0.25s var(--ease-out-power3),
+              transform 0.25s var(--ease-out-power3);
+}
+
+.motion-lab__badge:hover {
+  background: var(--color-black);
+  color: var(--color-white);
+  transform: translateY(-2px);
+}
+
+/* --- mock card --- */
+.motion-lab__card--mock {
+  background: var(--color-black);
+  color: var(--color-white);
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+  padding: 0;
+  overflow: hidden;
+}
+
+.motion-lab__mock-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.motion-lab__mock-dots { display: flex; gap: 5px; }
+.motion-lab__mock-dots span {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.motion-lab__mock-url {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.motion-lab__mock-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.motion-lab__mock-row {
+  height: 14px;
+  border-radius: 999px;
+  transform-origin: left;
+  animation: mockGrow 4s ease-in-out infinite alternate;
+}
+
+.motion-lab__mock-row--purple  { background: var(--color-purple);  width: 90%; }
+.motion-lab__mock-row--magenta { background: var(--color-magenta); width: 70%; animation-delay: 0.3s; }
+.motion-lab__mock-row--amber   { background: var(--color-amber);   width: 50%; animation-delay: 0.6s; }
+.motion-lab__mock-row--blue    { background: var(--color-blue);    width: 80%; animation-delay: 0.9s; }
+
+@keyframes mockGrow {
+  0%   { transform: scaleX(0.6); opacity: 0.7; }
+  100% { transform: scaleX(1);   opacity: 1; }
+}
+
+@media (max-width: 860px) {
+  .motion-lab { padding: 80px 18px; }
+  .motion-lab__grid {
+    grid-template-columns: 1fr;
+  }
+  .motion-lab__card--code {
+    grid-column: 1; grid-row: auto;
+  }
+  .motion-lab__card--mock {
+    grid-column: 1; grid-row: auto;
+  }
+}

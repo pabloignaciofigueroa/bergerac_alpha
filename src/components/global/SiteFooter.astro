@@ -1,0 +1,72 @@
+---
+import LogoHorizontal from "./LogoHorizontal.astro";
+import "../../styles/global/site-footer.css";
+
+type FooterItem = {
+  label: string;
+  href: string;
+};
+
+type FooterColumn = {
+  title: string;
+  items: FooterItem[];
+};
+
+const navCols: FooterColumn[] = [
+  {
+    title: "Estudio",
+    items: [
+      { label: "Inicio",       href: "/" },
+      { label: "Arquitectura", href: "/arquitectura" },
+      { label: "Branding",     href: "/branding" },
+      { label: "Tecnología",   href: "/tecnologia" },
+    ],
+  },
+  {
+    title: "Contacto",
+    items: [
+      { label: "Hablemos",                  href: "/contacto" },
+      { label: "hola@bergerac.studio",      href: "mailto:hola@bergerac.studio" },
+    ],
+  },
+  {
+    title: "Social",
+    items: [
+      { label: "Instagram", href: "#" },
+      { label: "LinkedIn",  href: "#" },
+      { label: "Dribbble",  href: "#" },
+    ],
+  },
+];
+
+const { currentPath = "/" } = Astro.props;
+const isContactPage = currentPath === "/contacto";
+---
+<footer class:list={["site-footer", { "site-footer--contact": isContactPage }]} aria-label="Footer Bergerac">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <LogoHorizontal href="/" variant="color" size={48} wordmarkSize="lg" />
+      <p class="site-footer__tagline">
+        Estrategia, identidad, web y sistemas visuales para marcas listas para crecer.
+      </p>
+    </div>
+
+    <div class="site-footer__cols">
+      {navCols.map((col: FooterColumn) => (
+        <div class="site-footer__col">
+          <h3 class="site-footer__col-title">{col.title}</h3>
+          <ul class="site-footer__col-list">
+            {col.items.map((it: FooterItem) => (
+              <li><a class="site-footer__link" href={it.href}>{it.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="site-footer__bottom">
+    <span>© 2026 Bergerac — Marca, rebranding y presencia digital.</span>
+    <span>Hecho con estrategia, diseño y aplicación real.</span>
+  </div>
+</footer>

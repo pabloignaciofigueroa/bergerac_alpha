@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">home-background-wireframe.svg</title>
+  <desc id="desc">Imagen de fondo simple para aprender dónde se cambia el background del hero Home.</desc>
+  <defs>
+    <linearGradient id="wireGradient" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#ff4d4d"/>
+      <stop offset="18%" stop-color="#ffb84d"/>
+      <stop offset="36%" stop-color="#ffff66"/>
+      <stop offset="54%" stop-color="#66ff99"/>
+      <stop offset="72%" stop-color="#4dd2ff"/>
+      <stop offset="100%" stop-color="#b366ff"/>
+    </linearGradient>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#wireGradient)"/>
+  <rect width="1920" height="1080" fill="url(#grid)"/>
+  <rect x="160" y="160" width="1600" height="760" rx="40" fill="rgba(255,255,255,0.18)" stroke="rgba(0,0,0,0.45)" stroke-width="6" stroke-dasharray="24 18"/>
+  <text x="960" y="500" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" fill="#111">
+    public/assets/home/home-background-wireframe.svg
+  </text>
+  <text x="960" y="575" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#111">
+    Esta imagen se llama desde src/data/home.json y se muestra en src/components/home/HeroHome.astro
+  </text>
+</svg>

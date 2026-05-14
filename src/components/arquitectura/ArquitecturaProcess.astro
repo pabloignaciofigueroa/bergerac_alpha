@@ -1,0 +1,62 @@
+---
+import CreativeLayer from "../creative/CreativeLayer.astro";
+import "../../styles/arquitectura/arquitectura-process.css";
+
+const { content } = Astro.props;
+
+type ProcessStep = {
+  title: string;
+  body: string;
+  image?: string;
+  imageAlt?: string;
+};
+
+const stepTones = ["purple", "magenta", "amber", "blue"];
+---
+<section id="method" class="brand-method creative-surface" aria-label="Método Bergerac">
+  <CreativeLayer section="arquitectura" />
+
+  <div class="brand-method__container">
+    <header class="brand-method__header">
+      <p class="brand-method__eyebrow">{content.eyebrow}</p>
+      <h2 class="brand-method__title">{content.title}</h2>
+      <p class="brand-method__lead">{content.lead}</p>
+    </header>
+
+    <div class="brand-method__grid">
+      <div class="brand-method__steps">
+        {content.steps.map((step: ProcessStep, index: number) => {
+          const tone = stepTones[index % stepTones.length];
+          return (
+            <article class:list={["brand-method__step", `brand-method__step--tone-${tone}`, step.image && "brand-method__step--media"]}>
+              <span class="brand-method__step-num">0{index + 1}</span>
+              <div class="brand-method__step-body">
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </div>
+              {step.image && (
+                <figure class="brand-method__step-figure">
+                  <img src={step.image} alt={step.imageAlt ?? ""} loading="lazy" decoding="async" />
+                </figure>
+              )}
+            </article>
+          );
+        })}
+      </div>
+
+      <div class="brand-method__side">
+        <article class="brand-method__feature brand-method__feature--web">
+          <span>Web</span>
+          <h3>{content.web.title}</h3>
+          <p>{content.web.body}</p>
+        </article>
+
+        <article class="brand-method__feature brand-method__feature--result">
+          <span>Resultado</span>
+          <h3>{content.result.title}</h3>
+          <p>{content.result.body}</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>

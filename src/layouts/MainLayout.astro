@@ -1,0 +1,42 @@
+---
+import "../styles/global.css";
+
+import IntroBergerac from "../components/global/IntroBergerac.astro";
+import SiteHeader from "../components/global/SiteHeader.astro";
+import SiteFooter from "../components/global/SiteFooter.astro";
+
+const {
+  title = "Bergerac — Marca, rebranding y presencia digital",
+  description = "Creamos sistemas visuales y digitales para marcas que necesitan orden, evolución, rebranding o una presencia web más fuerte."
+} = Astro.props;
+
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <title>{title}</title>
+  </head>
+
+  <body>
+    <IntroBergerac />
+    <SiteHeader />
+
+    <main class="layout-main">
+      <slot />
+    </main>
+
+    <SiteFooter currentPath={currentPath} />
+
+    <script>
+      import "../scripts/global/lenis.js";
+      import "../scripts/global/intro.js";
+      import "../scripts/global/magnetic.js";
+      import "../scripts/global/motion-utils.js";
+    </script>
+  </body>
+</html>

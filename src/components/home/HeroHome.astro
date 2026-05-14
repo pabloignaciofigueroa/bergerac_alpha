@@ -1,0 +1,48 @@
+---
+import Isotipo from "../global/Isotipo.astro";
+import CreativeLayer from "../creative/CreativeLayer.astro";
+import "../../styles/home/hero-home.css";
+
+const { content } = Astro.props;
+---
+<section id="hero" class="hero-bergerac creative-surface" aria-label="Hero — Bergerac">
+  <CreativeLayer section="home" />
+
+  <div class="hero-bergerac__container">
+    <p class="hero-bergerac__eyebrow" data-anim="eyebrow">
+      <span class="hero-bergerac__eyebrow-dot" aria-hidden="true"></span>
+      {content.eyebrow}
+    </p>
+
+    <h1 class="hero-bergerac__title" data-anim="title" data-kinetic-title>
+      {content.titleLines.map((line: string) => (
+        <span class="hero-bergerac__title-line">
+          <span class="hero-bergerac__title-text" data-split-chars>{line}</span>
+        </span>
+      ))}
+    </h1>
+
+    <p class="hero-bergerac__subtitle" data-anim="subtitle">
+      {content.subtitle}
+    </p>
+
+    <div class="hero-bergerac__ctas" data-anim="ctas">
+      <a class="btn btn--primary btn--lg btn--magnetic" href={content.ctaPrimary.href}>
+        {content.ctaPrimary.label}
+        <span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="btn btn--secondary btn--lg" href={content.ctaSecondary.href}>
+        {content.ctaSecondary.label}
+      </a>
+    </div>
+
+    <div class="hero-bergerac__isotipo-wrap" data-anim="isotipo">
+      <Isotipo size={420} variant="black" animated={true} class="hero-bergerac__big-iso" />
+    </div>
+
+    <div class="hero-bergerac__scroll-hint" aria-hidden="true">
+      <span class="hero-bergerac__scroll-hint-line"></span>
+      <span class="hero-bergerac__scroll-hint-text">scroll</span>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+---
+/*
+  src/components/ui/SectionHeader.astro
+  Eyebrow + título + lead. Estructura editorial reutilizable.
+*/
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  align?: "left" | "center";
+  tone?: "ink" | "purple" | "magenta" | "amber" | "blue";
+  level?: 2 | 3;
+  class?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  lead,
+  align = "left",
+  tone = "ink",
+  level = 2,
+  class: className = "",
+} = Astro.props as Props;
+
+const Title = level === 3 ? "h3" : "h2";
+const classes = [
+  "ui-section-header",
+  `ui-section-header--align-${align}`,
+  `ui-section-header--tone-${tone}`,
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+---
+<header class={classes}>
+  {eyebrow && <p class="ui-section-header__eyebrow">{eyebrow}</p>}
+  <Title class="ui-section-header__title">{title}</Title>
+  {lead && <p class="ui-section-header__lead">{lead}</p>}
+  <slot />
+</header>

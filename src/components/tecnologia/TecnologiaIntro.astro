@@ -1,0 +1,75 @@
+---
+import CreativeLayer from "../creative/CreativeLayer.astro";
+import "../../styles/tecnologia/tecnologia-intro.css";
+
+const { content } = Astro.props;
+
+type TechnologyStat = {
+  value: number;
+  prefix?: string;
+  suffix?: string;
+  label: string;
+  format?: string;
+};
+---
+<section id="motion-lab" class="motion-lab creative-surface" aria-label="Presencia digital Bergerac">
+  <CreativeLayer section="tecnologiaLab" />
+
+  <div class="motion-lab__container">
+    <header class="motion-lab__header">
+      <p class="motion-lab__eyebrow">{content.eyebrow || "Motion · Code · Interface"}</p>
+      <h2 class="motion-lab__title">{content.title}</h2>
+      {content.lead && <p class="motion-lab__lead">{content.lead}</p>}
+    </header>
+
+    <div class="motion-lab__grid">
+      <article class="motion-lab__card motion-lab__card--code">
+        <div class="motion-lab__card-head">
+          <div class="motion-lab__dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="motion-lab__card-label">bergerac.presencia.md</span>
+        </div>
+        <pre class="motion-lab__code"><code>{content.codeLines.join("\n")}</code></pre>
+      </article>
+
+      <article class="motion-lab__card motion-lab__card--stats">
+        <h3 class="motion-lab__card-h3">{content.statsTitle || "Resultados"}</h3>
+        <ul class="motion-lab__stats">
+          {content.stats.map((s: TechnologyStat) => (
+            <li class="motion-lab__stat">
+              <span class="motion-lab__stat-num" data-stat data-stat-value={s.value} data-stat-prefix={s.prefix || ""} data-stat-suffix={s.suffix || ""} data-stat-format={s.format || ""}>
+                {(s.prefix || "") + "0" + (s.suffix || "")}
+              </span>
+              <span class="motion-lab__stat-label">{s.label}</span>
+            </li>
+          ))}
+        </ul>
+      </article>
+
+      <article class="motion-lab__card motion-lab__card--badges">
+        <h3 class="motion-lab__card-h3">{content.badgesTitle || "Stack que usamos"}</h3>
+        <ul class="motion-lab__badges">
+          {content.techBadges.map((t: string) => (
+            <li class="motion-lab__badge">{t}</li>
+          ))}
+        </ul>
+      </article>
+
+      <article class="motion-lab__card motion-lab__card--mock">
+        <div class="motion-lab__mock-bar">
+          <div class="motion-lab__mock-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="motion-lab__mock-url">bergerac.studio/dashboard</span>
+        </div>
+        <div class="motion-lab__mock-body">
+          <div class="motion-lab__mock-row motion-lab__mock-row--purple"></div>
+          <div class="motion-lab__mock-row motion-lab__mock-row--magenta"></div>
+          <div class="motion-lab__mock-row motion-lab__mock-row--amber"></div>
+          <div class="motion-lab__mock-row motion-lab__mock-row--blue"></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

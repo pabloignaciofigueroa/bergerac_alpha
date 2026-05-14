@@ -1,0 +1,77 @@
+---
+/*
+  src/components/ui/Button.astro
+  Primitiva CTA unificada. Reutiliza .btn de buttons.css y suma soporte de íconos Lucide.
+
+  Props:
+    variant: "primary" | "secondary" | "ghost" | "purple" | "magenta" | "amber" | "blue" | "pill-nav"
+    size:    "sm" | "md" | "lg"
+    href?:   string  (renderiza <a>, si no se usa <button>)
+    type?:   "button" | "submit" | "reset"
+    icon?:   IconName del registro lucide
+    iconPosition?: "left" | "right" (default "right" si hay flecha)
+    magnetic?: boolean
+    showArrow?: boolean (default true)
+*/
+import { resolveIcon, type IconName } from "./_icons";
+
+interface Props {
+  variant?: "primary" | "secondary" | "ghost" | "purple" | "magenta" | "amber" | "blue" | "pill-nav";
+  size?: "sm" | "md" | "lg";
+  href?: string;
+  type?: "button" | "submit" | "reset";
+  icon?: IconName;
+  iconPosition?: "left" | "right";
+  magnetic?: boolean;
+  showArrow?: boolean;
+  class?: string;
+  ariaLabel?: string;
+}
+
+const {
+  variant = "primary",
+  size = "md",
+  href,
+  type = "button",
+  icon,
+  iconPosition = "right",
+  magnetic = false,
+  showArrow = true,
+  class: className = "",
+  ariaLabel,
+} = Astro.props as Props;
+
+const Icon = resolveIcon(icon);
+
+const classes = [
+  "btn",
+  `btn--${variant}`,
+  size === "sm" ? "btn--sm" : size === "lg" ? "btn--lg" : "",
+  magnetic ? "btn--magnetic" : "",
+  "ui-button",
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+
+const Tag = href ? "a" : "button";
+const tagProps: Record<string, string | undefined> = href
+  ? { href }
+  : { type };
+if (ariaLabel) tagProps["aria-label"] = ariaLabel;
+---
+<Tag class={classes} {...tagProps}>
+  {Icon && iconPosition === "left" && (
+    <span class="ui-button__icon ui-button__icon--left" aria-hidden="true"><Icon size={18} stroke-width={2.2} /></span>
+  )}
+
+  <span class="ui-button__label"><slot /></span>
+
+  {Icon && iconPosition === "right" && (
+    <span class="ui-button__icon ui-button__icon--right" aria-hidden="true"><Icon size={18} stroke-width={2.2} /></span>
+  )}
+
+  {!Icon && showArrow && variant !== "ghost" && variant !== "pill-nav" && (
+    <span class="btn__arrow" aria-hidden="true">→</span>
+  )}
+</Tag>

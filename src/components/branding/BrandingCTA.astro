@@ -1,0 +1,16 @@
+---
+import "../../styles/branding/branding-cta.css";
+
+const { content } = Astro.props;
+---
+<section class="branding-cta" aria-label="Próximo paso — Branding">
+  <div class="branding-cta__container">
+    <p class="branding-cta__eyebrow">{content.eyebrow}</p>
+    <h2 class="branding-cta__title">{content.title}</h2>
+    <p class="branding-cta__subtitle">{content.subtitle}</p>
+    <a class="branding-cta__btn" href={content.cta.href}>
+      {content.cta.label}
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>

@@ -1,0 +1,339 @@
+/*
+  src/styles/global.css
+  Reset mínimo + tipografía base. Sin reglas visuales por sección.
+  Importa todos los archivos globales del sistema.
+*/
+@import "./tokens.css";
+@import "./typography.css";
+@import "./layout.css";
+@import "./animations.css";
+@import "./global/buttons.css";
+@import "./components.css";
+@import "./motion.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  /* scroll-behavior: smooth — manejado por Lenis (src/scripts/global/lenis.js) */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  color: var(--color-black);
+  background: var(--color-white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+p { margin: 0; }
+img, svg { display: block; max-width: 100%; }
+button { font: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+.layout-main { display: block; min-height: 100vh; }
+
+.creative-surface {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.creative-surface > :not(.creative-layer):not([aria-hidden="true"]) {
+  position: relative;
+  z-index: 1;
+}
+
+.creative-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.creative-background {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.creative-element {
+  position: absolute;
+  pointer-events: none;
+  display: block;
+}
+
+.creative-stripe {
+  width: 100%;
+}
+
+.creative-blob {
+  border-radius: 999px;
+  filter: blur(24px);
+}
+
+.creative-circle {
+  border-radius: 999px;
+}
+
+.creative-diagonal {
+  transform: rotate(-6deg);
+}
+
+.creative-piece,
+.creative-asset {
+  object-fit: contain;
+}
+
+.creative-panel {
+  border-radius: 34px;
+  background: var(--creative-color, var(--color-black));
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.creative-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--creative-overlay-color, rgba(0, 0, 0, 1));
+  opacity: var(--creative-overlay-opacity, 0);
+  pointer-events: none;
+}
+
+.creative-orbit {
+  border: 1px solid color-mix(in srgb, var(--creative-color, var(--color-purple)), transparent 62%);
+  border-radius: 999px;
+  background: transparent;
+}
+
+.creative-grid {
+  background-image:
+    linear-gradient(rgba(31, 31, 36, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 31, 36, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.creative-topographic {
+  background:
+    repeating-radial-gradient(
+      circle at 30% 40%,
+      transparent 0 16px,
+      color-mix(in srgb, var(--creative-color, currentColor), transparent 35%) 17px 18px
+    );
+}
+
+.creative-explosive {
+  filter: drop-shadow(0 34px 58px rgba(26, 26, 26, 0.2));
+}
+
+[data-creative-id="arch-topographic-field"] {
+  transform-origin: 30% 40%;
+  background:
+    repeating-radial-gradient(
+      circle at 30% 40%,
+      transparent 0 15px,
+      rgba(0, 170, 255, 0.5) 16px 17px,
+      transparent 18px 31px
+    );
+  background-size: 116% 116%;
+  filter: saturate(1.22);
+  will-change: transform, opacity, background-position, background-size;
+  animation: creativeRadarWave 9s var(--ease-in-out-sine) infinite alternate;
+}
+
+[data-creative-id="arch-blue-structural-piece"] {
+  animation: creativeDriftBlue 3.25s var(--ease-in-out-sine) infinite alternate;
+}
+
+[data-creative-id="tech-blue-performance-piece"] {
+  animation: creativeDriftBlue 6.5s var(--ease-in-out-sine) infinite alternate;
+}
+
+[data-creative-id="arch-amber-foundation-piece"] {
+  animation: creativeDriftCounter 3.6s var(--ease-in-out-sine) infinite alternate;
+}
+
+[data-creative-id="tech-magenta-signal-piece"] {
+  animation: creativeDriftCounter 7.2s var(--ease-in-out-sine) infinite alternate;
+}
+
+[data-creative-id="corp-black-presentation-panel"],
+[data-creative-id="creative-black-stage"] {
+  animation: creativePanelBreath 8.5s var(--ease-in-out-sine) infinite alternate;
+}
+
+[data-creative-id="creative-magenta-reveal-piece"] {
+  animation: creativeDriftMagenta 7.8s var(--ease-in-out-sine) infinite alternate;
+}
+
+[data-creative-id="creative-purple-overlap-piece"] {
+  animation: creativeDriftPurple 8.8s var(--ease-in-out-sine) infinite alternate;
+}
+
+[data-creative-id="creative-orbit-thread"] {
+  animation: creativeOrbitBreath 11s var(--ease-in-out-sine) infinite alternate;
+}
+
+@keyframes creativeRadarWave {
+  0% {
+    background-position: 42% 48%;
+    background-size: 112% 112%;
+    rotate: -0.8deg;
+    scale: 0.985;
+    opacity: 0.24;
+  }
+  24% {
+    background-position: 49% 43%;
+    background-size: 119% 119%;
+    scale: 1.018;
+    opacity: 0.46;
+  }
+  52% {
+    background-position: 57% 52%;
+    background-size: 126% 126%;
+    rotate: 1.2deg;
+    scale: 1.04;
+    opacity: 0.31;
+  }
+  76% {
+    background-position: 45% 58%;
+    background-size: 121% 121%;
+    rotate: -1.1deg;
+    scale: 1.028;
+    opacity: 0.52;
+  }
+  100% {
+    background-position: 59% 46%;
+    background-size: 132% 132%;
+    rotate: 1.8deg;
+    scale: 1.058;
+    opacity: 0.38;
+  }
+}
+
+@keyframes creativeDriftBlue {
+  0% {
+    translate: 0 0;
+    rotate: -1deg;
+  }
+  100% {
+    translate: -10px -18px;
+    rotate: 2.5deg;
+  }
+}
+
+@keyframes creativeDriftCounter {
+  0% {
+    translate: 0 0;
+    rotate: 1deg;
+  }
+  100% {
+    translate: 14px 16px;
+    rotate: -2.5deg;
+  }
+}
+
+@keyframes creativePanelBreath {
+  0% {
+    translate: 0 0;
+    scale: 1;
+  }
+  100% {
+    translate: -8px 10px;
+    scale: 1.015;
+  }
+}
+
+@keyframes creativeDriftMagenta {
+  0% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  100% {
+    translate: 12px -14px;
+    rotate: -2deg;
+  }
+}
+
+@keyframes creativeDriftPurple {
+  0% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  100% {
+    translate: -10px 12px;
+    rotate: 2deg;
+  }
+}
+
+@keyframes creativeOrbitBreath {
+  0% {
+    scale: 0.98;
+    opacity: 0.34;
+  }
+  100% {
+    scale: 1.03;
+    opacity: 0.52;
+  }
+}
+
+@media (max-width: 760px) {
+  .creative-piece {
+    max-height: 260px;
+  }
+
+  .creative-panel {
+    opacity: 0.82;
+  }
+
+  .creative-orbit {
+    opacity: 0.28;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-purple);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .creative-element {
+    animation: none !important;
+    translate: none !important;
+    rotate: none !important;
+    scale: none !important;
+  }
+}

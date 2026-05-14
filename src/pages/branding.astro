@@ -1,0 +1,8 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import BrandingPage from "../components/branding/BrandingPage.astro";
+import data from "../data/branding.json";
+---
+<MainLayout title={data.meta.title} description={data.meta.description}>
+  <BrandingPage data={data} />
+</MainLayout>

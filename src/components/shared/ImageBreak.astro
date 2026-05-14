@@ -1,0 +1,14 @@
+---
+import "../../styles/shared/image-break.css";
+
+const { src, alt, eager = false, ratio } = Astro.props;
+---
+<figure class="image-break" data-ratio={ratio}>
+  <img
+    src={src}
+    alt={alt}
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+    fetchpriority={eager ? "high" : "auto"}
+  />
+</figure>

@@ -1,0 +1,53 @@
+---
+/*
+  src/components/ui/Card.astro
+  Tarjeta editorial reutilizable: title + lead + ícono opcional + link opcional.
+*/
+import { resolveIcon, type IconName } from "./_icons";
+
+interface Props {
+  title: string;
+  lead?: string;
+  icon?: IconName;
+  href?: string;
+  tone?: "ink" | "purple" | "magenta" | "amber" | "blue" | "gray";
+  class?: string;
+}
+
+const {
+  title,
+  lead,
+  icon,
+  href,
+  tone = "gray",
+  class: className = "",
+} = Astro.props as Props;
+
+const Icon = resolveIcon(icon);
+const Tag = href ? "a" : "article";
+const tagProps: Record<string, string | undefined> = href ? { href } : {};
+
+const classes = [
+  "ui-card",
+  `ui-card--tone-${tone}`,
+  href ? "ui-card--link" : "",
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+---
+<Tag class={classes} {...tagProps}>
+  {Icon && (
+    <span class="ui-card__icon" aria-hidden="true"><Icon size={22} stroke-width={2} /></span>
+  )}
+
+  <div class="ui-card__body">
+    <h3 class="ui-card__title">{title}</h3>
+    {lead && <p class="ui-card__lead">{lead}</p>}
+    <slot />
+  </div>
+
+  {href && (
+    <span class="ui-card__arrow" aria-hidden="true">→</span>
+  )}
+</Tag>

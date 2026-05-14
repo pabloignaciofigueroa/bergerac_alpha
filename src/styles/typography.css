@@ -1,0 +1,60 @@
+/*
+  src/styles/typography.css
+  Jerarquía tipográfica global. Cada sección puede sobreescribir tamaños
+  locales pero hereda esta base.
+*/
+
+h1 { font-size: var(--text-h1); }
+h2 { font-size: var(--text-h2); }
+h3 { font-size: var(--text-h3); }
+h4 { font-size: clamp(20px, 2.2vw, 28px); }
+h5 { font-size: clamp(17px, 1.6vw, 22px); }
+h6 { font-size: var(--text-body); text-transform: uppercase; letter-spacing: 0.08em; }
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.lead,
+:where([class*="__title"], [class*="__subtitle"], [class*="__lead"], [class*="__eyebrow"]) {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-black);
+}
+
+.lead {
+  font-family: var(--font-body);
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.text-mono {
+  font-family: var(--font-mono);
+}
+
+.text-display {
+  font-family: var(--font-display);
+}
+
+.text-balance { text-wrap: balance; }
+.text-pretty  { text-wrap: pretty; }

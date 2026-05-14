@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "title": "Bergerac — Marca, rebranding y presencia digital",
+    "description": "Creamos sistemas visuales y digitales para marcas que necesitan orden, evolución, rebranding o una presencia web más fuerte."
+  },
+  "hero": {
+    "eyebrow": "Aplicación de marca · Rebranding · Web",
+    "titleLines": ["De tu marca", "a una presencia", "imparable."],
+    "subtitle": "Tomamos lo mejor de tu marca y la convertimos en una presencia digital clara, profesional y lista para crecer.",
+    "ctaPrimary":  { "label": "Hablemos de tu marca",  "href": "/contacto" },
+    "ctaSecondary":{ "label": "Ver cómo trabajamos",   "href": "/arquitectura" }
+  },
+  "imageBreak": {
+    "src": "/assets/images/home/01_bergerac_oficina_abierta_realidad_marca.webp",
+    "alt": "Espacio editorial de marca Bergerac aplicado en una oficina creativa."
+  },
+  "intro": {
+    "eyebrow": "Empresa",
+    "title": "Primero entendemos lo que tu marca ya construyó.",
+    "lead": "Trabajamos con marcas que tienen historia, clientes, una forma de hablar y una relación real con su público. No llegamos a borrar todo ni a imponer una estética nueva sin entender lo anterior.",
+    "paragraphs": [
+      "Toda marca tiene algo que rescatar: un tono, una comunidad, una historia, un color o una forma única de conectar.",
+      "Definimos el camino correcto: desde un refresh visual para ordenar la identidad hasta un rebranding profundo para reposicionar.",
+      "No decoramos. Trabajamos desde la estrategia para que tu marca viva en cada punto de contacto digital."
+    ],
+    "callout": {
+      "title": "No partimos de cero.",
+      "body": "Partimos de lo que ya construiste. Investigamos tu marca, entendemos su historia y rescatamos lo mejor de su identidad actual para llevarla a una nueva etapa.",
+      "image": "/assets/images/branding/08_bergerac_auditoria_marca_diagnostico.webp",
+      "imageAlt": "Mesa de diagnóstico visual con piezas de marca y referencias."
+    },
+    "diagnostics": [
+      { "title": "Diagnóstico", "body": "Revisamos tu presencia actual para detectar brechas reales y oportunidades." },
+      { "title": "Respeto",     "body": "Evolucionamos lo necesario manteniendo tu esencia reconocible e intacta." },
+      { "title": "Dirección",   "body": "Trazamos un plan claro para mejorar tu presencia y capacidad de competir." }
+    ]
+  },
+  "cta": {
+    "eyebrow": "Laboratorio Bergerac",
+    "title": "Entra al laboratorio.",
+    "subtitle": "Cada sección del sitio es un experimento independiente. Diseño, branding, tecnología y conversaciones que comienzan aquí.",
+    "background": "/assets/images/contacto/03_bergerac_terraza_aspiracional_marca.webp",
+    "backgroundAlt": "Terraza aspiracional Bergerac",
+    "links": [
+      { "label": "Arquitectura", "href": "/arquitectura", "image": "/assets/images/arquitectura/09_bergerac_arquitectura_informacion_wireframes.webp" },
+      { "label": "Branding",     "href": "/branding",     "image": "/assets/images/branding/02_bergerac_direccion_creativa_oficina.webp" },
+      { "label": "Tecnología",   "href": "/tecnologia",   "image": "/assets/images/tecnologia/07_bergerac_workshop_tecnologia_ai.webp" },
+      { "label": "Contacto",     "href": "/contacto",     "image": "/assets/images/contacto/04_bergerac_recepcion_confianza_contacto.webp" }
+    ]
+  }
+}

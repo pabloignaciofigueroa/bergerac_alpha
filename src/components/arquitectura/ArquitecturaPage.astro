@@ -1,0 +1,25 @@
+---
+import HeroArquitectura from "./HeroArquitectura.astro";
+import ImageBreak from "../shared/ImageBreak.astro";
+import ArquitecturaIntro from "./ArquitecturaIntro.astro";
+import ArquitecturaGallery from "./ArquitecturaGallery.astro";
+import ArquitecturaProcess from "./ArquitecturaProcess.astro";
+import ArquitecturaCTA from "./ArquitecturaCTA.astro";
+
+import "../../styles/arquitectura/arquitectura.css";
+
+const { data } = Astro.props;
+---
+<div class="arquitectura-page" data-component-file="src/components/arquitectura/ArquitecturaPage.astro">
+  <HeroArquitectura    content={data.hero} />
+  <ImageBreak          src={data.imageBreak.src} alt={data.imageBreak.alt} eager />
+  <ArquitecturaIntro   content={data.intro} />
+  <ArquitecturaGallery content={data.gallery} />
+  <ArquitecturaProcess content={data.process} />
+  <ArquitecturaCTA     content={data.cta} />
+</div>
+
+<script>
+  import "../../scripts/arquitectura/arquitectura-intro.js";
+  import "../../scripts/arquitectura/arquitectura-gallery.js";
+</script>

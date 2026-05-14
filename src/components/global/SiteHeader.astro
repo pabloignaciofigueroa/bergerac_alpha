@@ -1,0 +1,100 @@
+---
+import LogoHorizontal from "./LogoHorizontal.astro";
+import nav from "../../data/navigation.json";
+import "../../styles/global/site-header.css";
+
+type NavItem = {
+  label: string;
+  href: string;
+};
+
+const navItems = nav.primary as NavItem[];
+const navCta = nav.cta;
+
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (href: string) => {
+  if (href === "/") return currentPath === "/";
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+};
+---
+<header class="site-header" aria-label="Bergerac — header">
+  <div class="site-header__inner">
+    <LogoHorizontal href="/" variant="color" size={36} wordmarkSize="md" class="site-header__logo" />
+
+    <nav class="site-header__nav" aria-label="Navegación principal">
+      {navItems.map((item: NavItem) => (
+        <a
+          class:list={["btn", "btn--pill-nav", "site-header__nav-btn", { "is-active": isActive(item.href) }]}
+          href={item.href}
+          aria-current={isActive(item.href) ? "page" : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="site-header__cta-group">
+      <a class="btn btn--primary btn--sm btn--magnetic site-header__cta" href={navCta.href}>
+        {navCta.label}
+        <span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <button class="site-header__menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Menú mobile -->
+  <div class="site-header__mobile" aria-hidden="true">
+    <nav class="site-header__mobile-nav">
+      {navItems.map((item: NavItem) => (
+        <a
+          class:list={["btn", "btn--secondary", "btn--lg", "site-header__mobile-link", { "is-active": isActive(item.href) }]}
+          href={item.href}
+          aria-current={isActive(item.href) ? "page" : undefined}
+        >
+          {item.label}
+          <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+      ))}
+      <a class="btn btn--primary btn--lg site-header__mobile-cta" href={navCta.href}>
+        {navCta.label}
+        <span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector(".site-header");
+  if (header) {
+    const toggle = header.querySelector(".site-header__menu-toggle");
+    const mobile = header.querySelector(".site-header__mobile");
+
+    toggle?.addEventListener("click", () => {
+      const open = header.classList.toggle("is-mobile-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      mobile?.setAttribute("aria-hidden", open ? "false" : "true");
+      document.documentElement.style.overflow = open ? "hidden" : "";
+    });
+
+    /* Cerrar al hacer click en un link mobile */
+    mobile?.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        header.classList.remove("is-mobile-open");
+        toggle?.setAttribute("aria-expanded", "false");
+        mobile.setAttribute("aria-hidden", "true");
+        document.documentElement.style.overflow = "";
+      });
+    });
+
+    /* Compactar header al hacer scroll */
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 40) header.classList.add("is-scrolled");
+      else header.classList.remove("is-scrolled");
+    }, { passive: true });
+  }
+</script>

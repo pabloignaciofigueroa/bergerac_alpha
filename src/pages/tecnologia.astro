@@ -1,0 +1,8 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import TecnologiaPage from "../components/tecnologia/TecnologiaPage.astro";
+import data from "../data/tecnologia.json";
+---
+<MainLayout title={data.meta.title} description={data.meta.description}>
+  <TecnologiaPage data={data} />
+</MainLayout>

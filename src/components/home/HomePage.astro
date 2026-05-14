@@ -1,0 +1,20 @@
+---
+import HeroHome from "./HeroHome.astro";
+import ImageBreak from "../shared/ImageBreak.astro";
+import HomeIntro from "./HomeIntro.astro";
+import HomeCTA from "./HomeCTA.astro";
+
+import "../../styles/home/home.css";
+
+const { data } = Astro.props;
+---
+<div class="home-page" data-component-file="src/components/home/HomePage.astro">
+  <HeroHome   content={data.hero} />
+  <ImageBreak src={data.imageBreak.src} alt={data.imageBreak.alt} eager />
+  <HomeIntro  content={data.intro} />
+  <HomeCTA    content={data.cta} />
+</div>
+
+<script>
+  import "../../scripts/home/hero-home.js";
+</script>

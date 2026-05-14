@@ -1,0 +1,24 @@
+{
+  "colors": {
+    "fucsia": "#e9039f",
+    "cian": "#05a5bd",
+    "morado": "#5c307c",
+    "amarillo": "#f4c430",
+    "purple": "#7B22D4",
+    "magenta": "#E8197A",
+    "amber": "#F5A623",
+    "blue": "#00AAFF",
+    "grafito": "#1f1f24",
+    "negro": "#1A1A1A",
+    "blanco": "#ffffff",
+    "grisClaro": "#f4f4f6"
+  },
+  "shapes": {
+    "stripe": "franja horizontal o vertical",
+    "blob": "forma organica",
+    "circle": "circulo decorativo",
+    "diagonal": "bloque diagonal",
+    "grid": "grilla tecnica",
+    "topographic": "lineas topograficas"
+  }
+}

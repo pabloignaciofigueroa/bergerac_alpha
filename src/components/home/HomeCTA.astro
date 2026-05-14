@@ -1,0 +1,38 @@
+---
+import "../../styles/home/home-cta.css";
+
+const { content } = Astro.props;
+---
+<section class="home-cta" aria-label="Próximos pasos">
+  {content.background && (
+    <img
+      class="home-cta__bg"
+      src={content.background}
+      alt={content.backgroundAlt ?? ""}
+      loading="lazy"
+      decoding="async"
+      aria-hidden="true"
+    />
+  )}
+
+  <div class="home-cta__container">
+    <header class="home-cta__header">
+      <p class="home-cta__eyebrow">{content.eyebrow}</p>
+      <h2 class="home-cta__title">{content.title}</h2>
+      <p class="home-cta__subtitle">{content.subtitle}</p>
+    </header>
+
+    <div class="home-cta__links">
+      {content.links.map((link: { label: string; href: string; image?: string }) => (
+        <a class="home-cta__link" href={link.href}>
+          {link.image && (
+            <img class="home-cta__link-bg" src={link.image} alt="" loading="lazy" decoding="async" aria-hidden="true" />
+          )}
+          <span class="home-cta__link-veil" aria-hidden="true"></span>
+          <span class="home-cta__link-label">{link.label}</span>
+          <span class="home-cta__link-arrow" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

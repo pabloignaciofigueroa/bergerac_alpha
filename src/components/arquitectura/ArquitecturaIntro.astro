@@ -1,0 +1,44 @@
+---
+import Isotipo from "../global/Isotipo.astro";
+import "../../styles/arquitectura/arquitectura-intro.css";
+
+const { content } = Astro.props;
+
+type ServicePillar = {
+  label: string;
+  piece: string;
+  blurb: string;
+};
+---
+<section id="services" class="services" aria-label="Servicios Bergerac">
+  <div class="services__pin">
+    <div class="services__inner">
+      <header class="services__header">
+        <p class="services__eyebrow">{content.eyebrow || "Servicios"}</p>
+        <h2 class="services__title">{content.title}</h2>
+      </header>
+
+      <div class="services__stage">
+        <div class="services__center" data-services-center>
+          <Isotipo size={280} variant="color" animated={true} class="services__big-iso" />
+        </div>
+
+        <div class="services__cards">
+          {content.pillars.map((p: ServicePillar, i: number) => (
+            <article class={`services__card services__card--${p.piece}`} data-card-index={i}>
+              <img
+                class={`services__card-chip services__card-chip--${p.piece}`}
+                src={`/assets/brand/iso-piece-${p.piece}.svg`}
+                alt=""
+                aria-hidden="true"
+              />
+              <h3 class="services__card-title">{p.label}</h3>
+              <p class="services__card-blurb">{p.blurb}</p>
+              <span class="services__card-num">0{i + 1}</span>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

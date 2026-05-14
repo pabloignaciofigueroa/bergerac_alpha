@@ -1,0 +1,30 @@
+---
+import CreativeLayer from "../creative/CreativeLayer.astro";
+import "../../styles/tecnologia/hero-tecnologia.css";
+
+const { content } = Astro.props;
+---
+<section class="hero-tecnologia creative-surface" aria-label="Hero — Tecnología">
+  <CreativeLayer section="tecnologia" />
+
+  <div class="hero-tecnologia__network" aria-hidden="true">
+    <svg class="hero-tecnologia__network-lines" viewBox="0 0 620 420" fill="none">
+      <path class="hero-tecnologia__network-line hero-tecnologia__network-line--one" d="M92 102 C180 32 278 42 344 126 S486 236 560 156" />
+      <path class="hero-tecnologia__network-line hero-tecnologia__network-line--two" d="M78 286 C164 224 252 258 310 196 S432 82 536 92" />
+      <path class="hero-tecnologia__network-line hero-tecnologia__network-line--three" d="M142 356 C216 306 300 314 384 258 S486 236 548 318" />
+      <path class="hero-tecnologia__network-line hero-tecnologia__network-line--four" d="M132 112 L308 202 L520 318" />
+    </svg>
+    <span class="hero-tecnologia__node hero-tecnologia__node--web">Web</span>
+    <span class="hero-tecnologia__node hero-tecnologia__node--ui">UI</span>
+    <span class="hero-tecnologia__node hero-tecnologia__node--motion">Motion</span>
+    <span class="hero-tecnologia__node hero-tecnologia__node--code">Code</span>
+    <span class="hero-tecnologia__node hero-tecnologia__node--data">Data</span>
+    <span class="hero-tecnologia__node hero-tecnologia__node--ai">AI</span>
+  </div>
+
+  <div class="hero-tecnologia__container">
+    <p class="hero-tecnologia__eyebrow">{content.eyebrow}</p>
+    <h1 class="hero-tecnologia__title" data-kinetic-title>{content.title}</h1>
+    {content.subtitle && <p class="hero-tecnologia__subtitle">{content.subtitle}</p>}
+  </div>
+</section>

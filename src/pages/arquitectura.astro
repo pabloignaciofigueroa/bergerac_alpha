@@ -1,0 +1,8 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import ArquitecturaPage from "../components/arquitectura/ArquitecturaPage.astro";
+import data from "../data/arquitectura.json";
+---
+<MainLayout title={data.meta.title} description={data.meta.description}>
+  <ArquitecturaPage data={data} />
+</MainLayout>

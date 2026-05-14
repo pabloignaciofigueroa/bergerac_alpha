@@ -1,0 +1,60 @@
+/*
+  src/styles/layout.css
+  Helpers globales de layout: containers, grids, secciones, spacing y
+  breakpoints. Cada sección puede componer encima.
+*/
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+.section {
+  position: relative;
+  width: 100%;
+  padding-block: clamp(64px, 9vw, 144px);
+}
+
+.section--sm { padding-block: clamp(40px, 6vw, 96px); }
+.section--lg { padding-block: clamp(96px, 12vw, 192px); }
+
+.stack { display: flex; flex-direction: column; gap: var(--space-5); }
+.stack-sm { display: flex; flex-direction: column; gap: var(--space-3); }
+.stack-lg { display: flex; flex-direction: column; gap: var(--space-7); }
+
+.row { display: flex; gap: var(--space-5); align-items: center; }
+.row-end { display: flex; gap: var(--space-5); align-items: center; justify-content: flex-end; }
+
+.grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.full-bleed {
+  width: 100vw;
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+.is-centered { text-align: center; }
+.is-right    { text-align: right; }
+
+/* Responsive base */
+@media (max-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .grid-2,
+  .grid-3,
+  .grid-4 { grid-template-columns: minmax(0, 1fr); }
+
+  .row { flex-direction: column; align-items: stretch; }
+}
